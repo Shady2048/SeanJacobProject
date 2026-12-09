@@ -123,4 +123,14 @@ public class PlayerMovement : MonoBehaviour
         SceneManager.LoadScene("RPGTest");
     }
 
+    private void OnTriggerEnter2D(Collider2D trigger)
+    {
+        // Check if the colliding object is tagged as battleZone
+        if (trigger.gameObject.CompareTag("FallZone"))
+        {
+            stats.data.HP = 0;
+            Debug.Log("hit zone");
+        }
+    }
+
 }

@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Platformer/Scenes/Start.unity
     guid: a240d1f9221bd684695dd0b54f8b78f1
   - enabled: 1
+    path: Assets/Platformer/Scenes/How To.unity
+    guid: f883922313fff9b4a84a3b26ab047180
+  - enabled: 1
     path: Assets/Platformer/Scenes/Platformer.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
