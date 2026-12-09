@@ -22,6 +22,7 @@ public class saveState : MonoBehaviour
 
     public static bool returning = false;
     public static bool leaving = false;
+    public static bool isPaused = false;
     public static PlayerControls controls;
 
 
@@ -47,13 +48,17 @@ public class saveState : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Debug.Log("Enemies in saveState: " + enemies.Count);
+        //for easy input control
+        if(saveState.controls.Player.enabled){
+            if(saveState.controls.Player.Pause.WasPressedThisFrame()){
+                PauseGame();
+            }
+        }
     }
 
     public EntityDataSO getEnemy(string enemyType, EntityDataSO template){
         for(int i = 0; i < enemies.Count; i++){
             if(enemies[i].stats.IDName == enemyType && !enemies[i].exists){
-                Debug.Log("Returning Enemy Data");
                 enemies[i].exists = true;
                 return enemies[i].stats;
             }
@@ -68,7 +73,6 @@ public class saveState : MonoBehaviour
 
         for(int i = 0; i < enemies.Count; i++){
             if(enemies[i].stats.IDName == enemyType && !enemies[i].exists){
-                Debug.Log("Returning created data");
                 enemies[i].exists = true;
                 return enemies[i].stats;
             }
@@ -99,5 +103,19 @@ public class saveState : MonoBehaviour
 
     public void clearAllEnemyData(){
         enemies.Clear();
+    }
+
+    public static void PauseGame()
+    {
+        if (!isPaused)
+        {
+            Time.timeScale = 0f; // Pauses physics and time-scaled movement
+        }
+        else
+        {
+            Time.timeScale = 1f; // Resumes normal speed
+        }
+
+        isPaused = !isPaused;
     }
 }

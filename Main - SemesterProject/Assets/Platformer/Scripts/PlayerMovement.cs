@@ -43,9 +43,13 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //update movement
         if(Time.time >= stopKnockback){rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, rb.linearVelocity.y);}
+
+        //update sword position
         swordActions.flipPosition(horizontalMovement);
 
+        //kill player if dead
         if(stats.data.HP <= 0){
             saveState.controls.Player.Disable();
             SceneManager.LoadScene("Retry");
@@ -54,22 +58,26 @@ public class PlayerMovement : MonoBehaviour
 
         //for easy input control
         if(saveState.controls.Player.enabled){
+            if(saveState.controls.Player.Pause.WasPressedThisFrame()){
+                //Debug.Log();
+            }
+        }
+
+        if(saveState.controls.Player.enabled && !saveState.isPaused){
             if(saveState.controls.Player.Attack.IsPressed()){
                 animator.SetBool("isAttacking", true);
             }else{
                 animator.SetBool("isAttacking", false);
             }
+
+            horizontalMovement = saveState.controls.Player.Move.ReadValue<Vector2>().x;
         }
     }
 
-    public void Move(InputAction.CallbackContext context)
-    {
-        horizontalMovement = context.ReadValue<Vector2>().x;
-    }
 
     public void jump(InputAction.CallbackContext context)
     {
-        if(context.started && boxCollider.IsTouchingLayers(groundlayer))
+        if(context.started && boxCollider.IsTouchingLayers(groundlayer) && !saveState.isPaused)
         {
             rb.AddForce(Vector2.up * jumpSpeed, ForceMode2D.Impulse);
         }
@@ -101,7 +109,7 @@ public class PlayerMovement : MonoBehaviour
 
 
     public void tryEnterBattle(){
-        if(saveState.instance.getBattleEnemies().Count == 0) return; //if no enemies are in battle state, return
+        if(saveState.instance.getBattleEnemies().Count == 0 || saveState.isPaused) return; //if no enemies are in battle state, or game is paused, return
 
         //save all entity positions at this time
         Entity[] allEntities = FindObjectsByType<Entity>();

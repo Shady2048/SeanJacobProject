@@ -19,6 +19,7 @@ public class StartScreen : MonoBehaviour
         if(saveState.controls.TransitionScreens.enabled){
             if(saveState.controls.TransitionScreens.Start.IsPressed()){
                 saveState.returning = false;
+                saveState.isPaused = false;
                 playerStats.HP = playerStats.MaxHP;
                 playerStats.SP = playerStats.MaxSP;
                 saveState.controls.TransitionScreens.Disable();
