@@ -23,7 +23,8 @@ public class StartScreen : MonoBehaviour
                 playerStats.HP = playerStats.MaxHP;
                 playerStats.SP = playerStats.MaxSP;
                 saveState.controls.TransitionScreens.Disable();
-                SceneManager.LoadScene("Platformer");
+                if(SceneManager.GetActiveScene().name == "Start") SceneManager.LoadScene("How To");
+                else SceneManager.LoadScene("Platformer");
             }
         }
     }
