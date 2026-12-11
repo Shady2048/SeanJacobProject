@@ -6,6 +6,9 @@ public class enemyType1 : MonoBehaviour
     private BoxCollider2D boxCollider;
     private SpriteRenderer sr;
     public enemyBasics eb;
+    private SpriteRenderer spriteRenderer;
+    private Animator animator;
+
 
     public float moveSpeed = 5f;
     float horizontalMovement = 0; //positive - right, negative - left, 0 - not moving
@@ -40,6 +43,8 @@ public class enemyType1 : MonoBehaviour
         stats = GetComponent<Entity>();
         sr = GetComponent<SpriteRenderer>();
         eb = GetComponent<enemyBasics>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
 
         //set layer masks
         wallLayer = LayerMask.GetMask("walls");
@@ -58,20 +63,27 @@ public class enemyType1 : MonoBehaviour
         //detect wall collision
         if(boxCollider.IsTouchingLayers(wallLayer) && horizontalMovement != 0 && Time.time >= nextChange) {
             horizontalMovement = 0;
+            animator.SetTrigger("Go Idle");
             nextChange = Time.time + changeDelay;
         }
         
         //change direction
         if(Time.time >= nextChange && !moveLeft && horizontalMovement == 0 && nextChange != 0){
             horizontalMovement = -1;
+            animator.SetTrigger("Go Move");
             moveLeft = true;
             nextChange = Time.time + 0.05f; //buffer to get off the wall
             
         }else if(Time.time >= nextChange && moveLeft && horizontalMovement == 0 && nextChange != 0){
             horizontalMovement = 1;
             moveLeft = false;
+            animator.SetTrigger("Go Move");
             nextChange = Time.time + 0.05f; //buffer to get off the wall
         }
+
+
+        //updates the sprite facing in animator
+        spriteRenderer.flipX = !moveLeft;
 
     }
 
@@ -94,6 +106,7 @@ public class enemyType1 : MonoBehaviour
 
             if(collision.gameObject.CompareTag("enemy")){
                 horizontalMovement = -horizontalMovement;
+                moveLeft = !moveLeft;
             }
         }
     }
