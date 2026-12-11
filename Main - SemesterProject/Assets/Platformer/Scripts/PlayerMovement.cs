@@ -109,10 +109,8 @@ public class PlayerMovement : MonoBehaviour
 
 
     public void tryEnterBattle(){
-        Debug.Log("Is checking battle");
         if(saveState.instance.getBattleEnemies().Count == 0 || saveState.isPaused) return; //if no enemies are in battle state, or game is paused, return
-        Debug.Log("Is entering battle");
-        
+
         //save all entity positions at this time
         Entity[] allEntities = FindObjectsByType<Entity>();
 
