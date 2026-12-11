@@ -66,5 +66,7 @@ public class Entity : MonoBehaviour
 
     public void savePos(){
         data.lastPos = transform.position;
+        enemyType1 temp = GetComponent<enemyType1>();
+        if(temp != null) data.headingIsLeft = temp.moveLeft;
     }
 }

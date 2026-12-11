@@ -49,8 +49,14 @@ public class enemyType1 : MonoBehaviour
         //set layer masks
         wallLayer = LayerMask.GetMask("walls");
         
-        //set enemy direction 
+        
+        //set enemy direction based on either saved data when returning or setup data on set up
+        if(saveState.returning){
+            moveLeft = stats.data.headingIsLeft;
+        }
+
         horizontalMovement = moveLeft ? -1 : 1;
+        
 
     }
 

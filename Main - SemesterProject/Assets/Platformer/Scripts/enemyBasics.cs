@@ -53,6 +53,7 @@ public class enemyBasics : MonoBehaviour
         if (trigger.gameObject.CompareTag("battleZone") && stats.data.canBattle)
         {
             stats.data.isInBattle = true;
+            Debug.Log("is in battle zone");
         }
     }
 

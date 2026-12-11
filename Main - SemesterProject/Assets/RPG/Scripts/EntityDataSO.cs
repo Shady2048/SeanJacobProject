@@ -13,6 +13,7 @@ public class EntityDataSO : ScriptableObject
     public int Attack = 1;
     public int Defense = 0;
     public Vector3 lastPos;
+    public bool headingIsLeft = false;
     public bool isInBattle = false;
     public bool canBattle = true;
 }
