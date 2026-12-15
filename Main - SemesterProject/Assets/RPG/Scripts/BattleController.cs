@@ -47,12 +47,8 @@ public class BattleController : MonoBehaviour
     private int selectedEnemyIndex = 0; // Index of the currently selected enemy in the enemies list.
     private int attackingEnemyIndex = 0; // Index of the currently attacking enemy in the enemies list.
 
-    [Header("HP Slider")]
-    public Slider HPSlider;
-    public TextMeshProUGUI HPText;
-    [Header("SP Slider")]
-    public Slider SPSlider;
-    public TextMeshProUGUI SPText;
+    [Header("PlayerStatUIPrefab")]
+    public GameObject playerStatUIPrefab;
 
     [Header("Enemy Healthbar Prefab")]
     public GameObject enemyHealthbarPrefab;
@@ -237,20 +233,9 @@ public class BattleController : MonoBehaviour
 
     private void UpdateMenus()
     {
-        // Update the HP and SP bars to be accurate to the player's current stats.
-        HPSlider.maxValue = player.GetComponent<Entity>().data.MaxHP;
-        HPSlider.minValue = 0;
-        HPSlider.value = player.GetComponent<Entity>().data.HP;
+        playerStatUIPrefab.GetComponent<PlayerStatUI>().UpdateUI();
 
-        SPSlider.maxValue = player.GetComponent<Entity>().data.MaxSP;
-        SPSlider.minValue = 0;
-        SPSlider.value = player.GetComponent<Entity>().data.SP;
-
-        // Update the HP and SP text as well
-        HPText.text = player.GetComponent<Entity>().data.HP + "/" + player.GetComponent<Entity>().data.MaxHP;
-        SPText.text = player.GetComponent<Entity>().data.SP + "/" + player.GetComponent<Entity>().data.MaxSP;
-
-        for(int i = 0; i < enemies.Count; i++)
+        for (int i = 0; i < enemies.Count; i++)
         {
             // Update the enemy healthbars to reflect the current HP of each enemy.
             enemies[i].GetComponent<EnemyHealthbarController>().UpdateHealthbar(enemies[i].GetComponent<Entity>().data.HP, enemies[i].GetComponent<Entity>().data.MaxHP);
