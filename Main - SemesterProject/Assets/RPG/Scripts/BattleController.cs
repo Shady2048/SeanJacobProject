@@ -21,9 +21,14 @@ ENDWIN: Player has won the battle.
 ENDLOSE: Player has lost the battle.
 ENDPREMATURE: Player leaves battle by running, or Enemy has forced player out of battle.
 */
+
+enum PlayerAction { ATTACK_BASIC, ATTACK_SKILLED, ITEM };
+// Temporarily really basic.
 public class BattleController : MonoBehaviour
 {
     BattleState state;
+    PlayerAction action;
+
     [Header("Player")]
     public GameObject player;
     [Header("Player Position")]
@@ -40,9 +45,16 @@ public class BattleController : MonoBehaviour
 
     [Header("Action Menu")]
     public GameObject actionMenu;
+    [Header("ActionButtons")]
+    public Button fightButton;
+    public Button skillsButton;
+    public Button itemsButton;
+    public Button runButton;
 
-    [Header("Selection Indicator")]
-    public GameObject selectionIndicator;   // Triangle for now
+    [Header("Selection")]
+    public GameObject selectionIndicator;
+    public GameObject selectionPanel;
+    public TextMeshProUGUI selectionText;
 
     private int selectedEnemyIndex = 0; // Index of the currently selected enemy in the enemies list.
     private int attackingEnemyIndex = 0; // Index of the currently attacking enemy in the enemies list.
@@ -94,8 +106,16 @@ public class BattleController : MonoBehaviour
         else actionMenu.SetActive(false);
 
         // shows/hides selection triangle
-        if (state == BattleState.PLAYERTURN_SELECT) selectionIndicator.SetActive(true);
-        else selectionIndicator.SetActive(false);
+        if (state == BattleState.PLAYERTURN_SELECT)
+        {
+            selectionIndicator.SetActive(true);
+            selectionPanel.SetActive(true);
+        }
+        else
+        {
+            selectionIndicator.SetActive(false);
+            selectionPanel.SetActive(false);
+        }
 
         switch (state)
         {
@@ -107,17 +127,19 @@ public class BattleController : MonoBehaviour
 
             case BattleState.PLAYERTURN_SELECT:
                 selectionIndicator.transform.position = enemies[selectedEnemyIndex].transform.position + new Vector3(-2, 0, 0);
-                if(saveState.controls.RPG_UI.enabled)
+                selectionText.text = enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name;
+                if (saveState.controls.RPG_UI.enabled)
                 {
                     if(saveState.controls.RPG_UI.Down.WasPressedThisFrame())
                     {
                         selectedEnemyIndex--;
                         if (selectedEnemyIndex < 0) selectedEnemyIndex = enemies.Count - 1;
+                        
                     }
                     if (saveState.controls.RPG_UI.Up.WasPressedThisFrame())
                     {
                         selectedEnemyIndex++;
-                        if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;
+                        if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;       
                     }
                     if (saveState.controls.RPG_UI.Select.WasPressedThisFrame())
                     {
@@ -235,6 +257,24 @@ public class BattleController : MonoBehaviour
     {
         playerStatUIPrefab.GetComponent<PlayerStatUI>().UpdateUI();
 
+        if(player.GetComponent<Entity>().data.SP >= 4)
+        {
+            skillsButton.interactable = true;
+        }
+        else
+        {
+            skillsButton.interactable = false;
+        }
+
+        if (player.GetComponent<Entity>().data.SP >= 2)
+        {
+            itemsButton.interactable = true;
+        }
+        else
+        {
+            itemsButton.interactable = false;
+        }
+
         for (int i = 0; i < enemies.Count; i++)
         {
             // Update the enemy healthbars to reflect the current HP of each enemy.
@@ -246,23 +286,17 @@ public class BattleController : MonoBehaviour
     public void onFightButtonClicked()
     {
         Debug.Log("Pressed Fight");
+        action = PlayerAction.ATTACK_BASIC;
 
         state = BattleState.PLAYERTURN_SELECT;
     }
     public void onSkillsButtonClicked()
     {
         Debug.Log("Pressed Skills");
-        if(player.GetComponent<Entity>().data.SP >= 3)
+        if(player.GetComponent<Entity>().data.SP >= 4)
         {
-            (int dmg, bool isDead) dmgResult = enemies[0].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 2 + Random.Range(-2, 2));
-            player.GetComponent<Entity>().data.SP -= 3;
-            Debug.Log("Enemy HP: " + enemies[0].GetComponent<Entity>().data.HP);
-            UpdateMenus();
-            state = BattleState.PLAYERTURN_ACTION;
-            reportBattleUpdate(
-                player.GetComponent<Entity>().data.Name + " strongly attacks " + enemies[0].GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!", 
-                BattleState.ENEMYTURN_START
-                );
+            action = PlayerAction.ATTACK_SKILLED;
+            state = BattleState.PLAYERTURN_SELECT;
         }
         else
         {
@@ -272,12 +306,9 @@ public class BattleController : MonoBehaviour
     }
     public void onItemsButtonClicked()
     {
-        int heal = 8;
-        Debug.Log("Pressed Items");
-        player.GetComponent<Entity>().Heal(heal);
-        reportBattleUpdate(player.GetComponent<Entity>().data.Name + " healed " + heal + " HP!", BattleState.ENEMYTURN_START);
-        UpdateMenus();
+        action = PlayerAction.ITEM;
         state = BattleState.PLAYERTURN_ACTION;
+        // dont need a selection state for items, since there is only one item for now.
     }
     public void onRunButtonClicked()
     {
@@ -286,6 +317,23 @@ public class BattleController : MonoBehaviour
     }
 
     void playerAction()
+    {
+        switch (action)
+        {
+            case PlayerAction.ATTACK_BASIC:
+                ACTION_basicAttack();
+                break;
+            case PlayerAction.ATTACK_SKILLED:
+                ACTION_skilledAttack();
+                break;
+            case PlayerAction.ITEM:
+                ACTION_item();
+                break;
+        }
+        
+    }
+
+    void ACTION_basicAttack()
     {
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2));
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
@@ -296,6 +344,32 @@ public class BattleController : MonoBehaviour
             BattleState.ENEMYTURN_START
             );
     }
+
+    void ACTION_skilledAttack()
+    {
+        (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 2 + Random.Range(-2, 2));
+        player.GetComponent<Entity>().data.SP -= 4;
+        Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
+        UpdateMenus();
+        state = BattleState.PLAYERTURN_ACTION;
+        reportBattleUpdate(
+            player.GetComponent<Entity>().data.Name + " strongly attacks " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
+            BattleState.ENEMYTURN_START
+            );
+    }
+
+    void ACTION_item()
+    {
+        int heal = 8;
+        player.GetComponent<Entity>().data.SP -= 2;
+        Debug.Log("Pressed Items");
+        player.GetComponent<Entity>().Heal(heal);
+        reportBattleUpdate(player.GetComponent<Entity>().data.Name + " healed " + heal + " HP!", BattleState.ENEMYTURN_START);
+        UpdateMenus();
+        state = BattleState.PLAYERTURN_ACTION;
+    }
+
+
 
     void enemyTurn()
     {

@@ -15,6 +15,17 @@ public class EnemyHealthbarController : MonoBehaviour
         healthbar.maxValue = maxHP;
         healthbar.value = currentHP;
         healthbarText.text = currentHP + "/" + maxHP;
+
+        if(currentHP <= 0)
+        {
+            healthbar.gameObject.SetActive(false);
+            healthbarText.gameObject.SetActive(false);
+        }
+        else
+        {
+            healthbar.gameObject.SetActive(true);
+            healthbarText.gameObject.SetActive(true);
+        }
     }
 
 }
