@@ -10,6 +10,8 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
     private Animator spriteAnimator;
 
+    public BoxCollider2D swordCollider;
+
     //entity stats
     private Entity stats;
 
@@ -23,6 +25,9 @@ public class PlayerMovement : MonoBehaviour
     public float fallGravity = 2f;
 
     public LayerMask groundlayer;
+
+    //UI info
+    public GameObject UIPannel;
 
     //knockback vars
     public float knockbackDuration = 0.2f;
@@ -99,6 +104,8 @@ public class PlayerMovement : MonoBehaviour
             rb.gravityScale = 1f;
         }
 
+        UIPannel.GetComponent<PlayerStatUI>().UpdateUI();
+
     }
 
 
@@ -158,6 +165,15 @@ public class PlayerMovement : MonoBehaviour
             stats.data.HP = 0;
             Debug.Log("hit zone");
         }
+    }
+
+
+    void turnOnSword(){
+        swordCollider.enabled = true;
+    }
+
+    void turnOffSword(){
+        swordCollider.enabled = false;
     }
 
 }
