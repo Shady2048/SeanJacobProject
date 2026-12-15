@@ -7,7 +7,7 @@ using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 // hi jacob :)
-enum BattleState { START, PLAYERTURN_START, PLAYERTURN_SELECT, PLAYERTURN_ACTION, PLAYERTURN_RUN, ENEMYTURN_START, ENEMYTURN_ACTION, PLAYER_LOST, ENDWIN, ENDLOSE, ENDPREMATURE };
+enum BattleState { START, PLAYERTURN_START, PLAYERTURN_SELECT, PLAYERTURN_ACTION, PLAYERTURN_RUN, ENEMYTURN_START, ENEMYTURN_ACTION, ENEMYTURN_CHECK, PLAYER_LOST, ENDWIN, ENDLOSE, ENDPREMATURE };
 /*
 START: First State, used to set up the fight before player is allowed to take action.
 PLAYERTURN_START: Player Starts turn.
@@ -16,6 +16,7 @@ PLAYERTURN_ACTION: Player has chosen an action, waiting for the action to finish
 PLAYERTURN_RUN: Player chooses to run from battle.
 ENEMYTURN_START: Enemy Starts turn.
 ENEMYTURN_ACTION: Enemy attacks happen
+ENEMYTURN_CHECK: Check if there is another enemy.
 ENDWIN: Player has won the battle.
 ENDLOSE: Player has lost the battle.
 ENDPREMATURE: Player leaves battle by running, or Enemy has forced player out of battle.
@@ -29,7 +30,9 @@ public class BattleController : MonoBehaviour
     public Transform playerPosition;
 
     [Header("Enemies")]
-    public List<GameObject> enemies;
+    List<GameObject> enemies = new List<GameObject>();
+    public GameObject enemyPrefab; // Prefab for the enemy GameObject.
+
     [Header("Enemy Formations")]
     public Transform[] enemyFormations;
 
@@ -42,6 +45,7 @@ public class BattleController : MonoBehaviour
     public GameObject selectionIndicator;   // Triangle for now
 
     private int selectedEnemyIndex = 0; // Index of the currently selected enemy in the enemies list.
+    private int attackingEnemyIndex = 0; // Index of the currently attacking enemy in the enemies list.
 
     [Header("HP Slider")]
     public Slider HPSlider;
@@ -66,6 +70,14 @@ public class BattleController : MonoBehaviour
 
     void Awake(){
         enemyData = saveState.instance.getBattleEnemies();
+
+        // Instantiate enemies based on the enemyData list
+        for (int i = 0; i < enemyData.Count; ++i)
+        {
+            GameObject newEnemy = Instantiate(enemyPrefab, Vector3.zero, Quaternion.identity);
+            newEnemy.GetComponent<Entity>().data = enemyData[i];
+            enemies.Add(newEnemy);
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -151,7 +163,19 @@ public class BattleController : MonoBehaviour
                 }
 
                 break;
-
+            case BattleState.ENEMYTURN_CHECK:
+                // checking here if there are any more enemies that have yet to attack.
+                if (attackingEnemyIndex + 1 < enemies.Count)
+                {
+                    attackingEnemyIndex++;
+                    state = BattleState.ENEMYTURN_START;
+                }
+                else
+                {
+                    attackingEnemyIndex = 0; // Reset the attacking enemy index for the next turn.
+                    state = BattleState.PLAYERTURN_START;
+                }
+                break;
             case BattleState.PLAYER_LOST:
                 reportBattleUpdate(
                     "You lost! :(",
@@ -228,6 +252,7 @@ public class BattleController : MonoBehaviour
 
         for(int i = 0; i < enemies.Count; i++)
         {
+            // Update the enemy healthbars to reflect the current HP of each enemy.
             enemies[i].GetComponent<EnemyHealthbarController>().UpdateHealthbar(enemies[i].GetComponent<Entity>().data.HP, enemies[i].GetComponent<Entity>().data.MaxHP);
             
         }
@@ -289,22 +314,22 @@ public class BattleController : MonoBehaviour
 
     void enemyTurn()
     {
-        (int dmg, bool isDead) dmgResult = player.GetComponent<Entity>().Damage(enemies[0].GetComponent<Entity>().data.Attack + Random.Range(-2,2));
+        (int dmg, bool isDead) dmgResult = player.GetComponent<Entity>().Damage(enemies[attackingEnemyIndex].GetComponent<Entity>().data.Attack + Random.Range(-2,2));
         UpdateMenus();
         state = BattleState.ENEMYTURN_ACTION;
         
         if(player.GetComponent<Entity>().data.HP <= 0)
         {
             reportBattleUpdate(
-                enemies[0].GetComponent<Entity>().data.Name + " attacks " + player.GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage! ",
+                enemies[attackingEnemyIndex].GetComponent<Entity>().data.Name + " attacks " + player.GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage! ",
                 BattleState.PLAYER_LOST
                 );
         }
         else
         {
             reportBattleUpdate(
-                enemies[0].GetComponent<Entity>().data.Name + " attacks " + player.GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
-                BattleState.PLAYERTURN_START
+                enemies[attackingEnemyIndex].GetComponent<Entity>().data.Name + " attacks " + player.GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
+                BattleState.ENEMYTURN_CHECK
                 );
         }
 
@@ -322,6 +347,7 @@ public class BattleController : MonoBehaviour
         return true;
     }
 
+    //used by Entity.cs
     public EntityDataSO getEnemyData()
     {
         for(int i = 0; i < enemyData.Count; ++i)

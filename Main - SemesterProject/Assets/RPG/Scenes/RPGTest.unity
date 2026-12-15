@@ -805,8 +805,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleController
   player: {fileID: 4745069786637498567}
   playerPosition: {fileID: 230106821}
-  enemies:
-  - {fileID: 2172219430795221399}
+  enemyPrefab: {fileID: 5204708800099326100, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
   enemyFormations:
   - {fileID: 1783844251}
   - {fileID: 624375640}
@@ -957,6 +956,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 215d3838-4a86-4ac7-a446-6e2c335887a9
     m_ActionName: 'RPG_UI/Return[/Keyboard/z]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 9e1c928a-cfe3-4aef-b475-f72b1a1b2f05
+    m_ActionName: 'Player/Pause[/Keyboard/p]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: UI
@@ -4246,84 +4249,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c00acc433f543d4a8224b9f044d6bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionMenuController
---- !u!1001 &1392090017265175081
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2010825281909448489, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: data
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4348117109947442048, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4348117109947442048, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5204708800099326100, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_Name
-      value: Slime
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.92
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.69
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7717346773167615304, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9102088124535246143, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-      propertyPath: m_Camera
-      value: 
-      objectReference: {fileID: 36421919}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
---- !u!1 &2172219430795221399 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5204708800099326100, guid: 393b3579936a20448a44861dbdffdee5, type: 3}
-  m_PrefabInstance: {fileID: 1392090017265175081}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4745069786637498566
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4417,7 +4342,6 @@ SceneRoots:
   - {fileID: 36421920}
   - {fileID: 398998356}
   - {fileID: 4745069786637498566}
-  - {fileID: 1392090017265175081}
   - {fileID: 413651029}
   - {fileID: 632512177}
   - {fileID: 296101292}
