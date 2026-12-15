@@ -2163,6 +2163,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   knockbackDuration: 0.2
+  attackDuration: 0.5
 --- !u!114 &1154180446
 MonoBehaviour:
   m_ObjectHideFlags: 0

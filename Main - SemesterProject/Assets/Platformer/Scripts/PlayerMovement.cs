@@ -26,6 +26,10 @@ public class PlayerMovement : MonoBehaviour
     private float stopKnockback = 0f;
     private Vector2 knockbackDirection;
 
+    //attack delay
+    public float attackDuration = 1.0f;
+    private float nextAttack = 0f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -67,9 +71,10 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if(saveState.controls.Player.enabled && !saveState.isPaused){
-            if(saveState.controls.Player.Attack.WasPressedThisFrame()){
+            if(saveState.controls.Player.Attack.WasPressedThisFrame() && Time.time >= nextAttack){
                 animator.SetTrigger("isAttacking");
                 spriteAnimator.SetTrigger("IsAttacking");
+                nextAttack = Time.time + attackDuration;
             }
 
             horizontalMovement = saveState.controls.Player.Move.ReadValue<Vector2>().x;
