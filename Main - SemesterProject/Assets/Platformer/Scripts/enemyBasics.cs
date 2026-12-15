@@ -56,7 +56,14 @@ public class enemyBasics : MonoBehaviour
         }
     }
 
-    
+
+    private void OnTriggerExit2D(Collider2D trigger){
+        // Check if the colliding object is tagged as battleZone
+        if (trigger.gameObject.CompareTag("battleZone") && !saveState.leaving)
+        {
+            stats.data.isInBattle = false;
+        }
+    }
 
 
 
@@ -65,6 +72,7 @@ public class enemyBasics : MonoBehaviour
         sr.enabled = false;
         if(rb != null) rb.simulated = false;
         boxCollider.enabled = false;
+        stats.data.isInBattle = false;
     }
 
 }
