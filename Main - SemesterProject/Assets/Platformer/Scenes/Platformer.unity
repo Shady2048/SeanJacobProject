@@ -2159,6 +2159,8 @@ MonoBehaviour:
   swordActions: {fileID: 1292278791}
   moveSpeed: 10
   jumpSpeed: 7
+  maxVertical: 10
+  fallGravity: 2
   groundlayer:
     serializedVersion: 2
     m_Bits: 256

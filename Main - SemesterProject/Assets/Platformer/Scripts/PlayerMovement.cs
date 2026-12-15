@@ -18,6 +18,9 @@ public class PlayerMovement : MonoBehaviour
     float horizontalMovement;
 
     public float jumpSpeed = 5f;
+    public float maxVertical = 5f;
+
+    public float fallGravity = 2f;
 
     public LayerMask groundlayer;
 
@@ -51,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
     {
         //update movement
         if(Time.time >= stopKnockback){
-            rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, (rb.linearVelocity.y <= maxVertical) ? rb.linearVelocity.y : maxVertical);
             if(horizontalMovement != 0) spriteAnimator.SetBool("IsRunning", true); else spriteAnimator.SetBool("IsRunning", false);
         }
 
@@ -85,12 +88,15 @@ public class PlayerMovement : MonoBehaviour
         if(boxCollider.IsTouchingLayers(groundlayer)){
             spriteAnimator.SetBool("IsFalling", false);
             spriteAnimator.SetBool("IsJumping", false);
+            rb.gravityScale = 1f;
         }else if(rb.linearVelocity.y < 0){
             spriteAnimator.SetBool("IsFalling", true);
             spriteAnimator.SetBool("IsJumping", false);
+            rb.gravityScale = fallGravity;
         }else if(rb.linearVelocity.y > 0){
             spriteAnimator.SetBool("IsFalling", false);
             spriteAnimator.SetBool("IsJumping", true);
+            rb.gravityScale = 1f;
         }
 
     }
