@@ -26,6 +26,9 @@ public class PlayerMovement : MonoBehaviour
 
     public LayerMask groundlayer;
 
+    //UI info
+    public GameObject UIPannel;
+
     //knockback vars
     public float knockbackDuration = 0.2f;
     private float stopKnockback = 0f;
@@ -100,6 +103,8 @@ public class PlayerMovement : MonoBehaviour
             spriteAnimator.SetBool("IsJumping", true);
             rb.gravityScale = 1f;
         }
+
+        UIPannel.GetComponent<PlayerStatUI>().UpdateUI();
 
     }
 
