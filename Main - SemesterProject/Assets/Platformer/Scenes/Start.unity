@@ -177,7 +177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RPG Platformer
+  m_text: Spore Slayer
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce46944dc2dbe0e42a1cf5f555f4fa87, type: 2}
   m_sharedMaterial: {fileID: 2482205912346669084, guid: ce46944dc2dbe0e42a1cf5f555f4fa87, type: 2}
