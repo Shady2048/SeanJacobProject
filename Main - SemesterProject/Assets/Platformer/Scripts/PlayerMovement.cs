@@ -10,6 +10,8 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
     private Animator spriteAnimator;
 
+    public BoxCollider2D swordCollider;
+
     //entity stats
     private Entity stats;
 
@@ -158,6 +160,15 @@ public class PlayerMovement : MonoBehaviour
             stats.data.HP = 0;
             Debug.Log("hit zone");
         }
+    }
+
+
+    void turnOnSword(){
+        swordCollider.enabled = true;
+    }
+
+    void turnOffSword(){
+        swordCollider.enabled = false;
     }
 
 }
