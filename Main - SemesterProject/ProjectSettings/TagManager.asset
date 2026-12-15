@@ -8,6 +8,7 @@ TagManager:
   - sword
   - battleZone
   - goal
+  - FallZone
   layers:
   - Default
   - TransparentFX
@@ -42,8 +43,14 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: background
+    uniqueID: 3400233797
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: sprites
+    uniqueID: 3128919611
     locked: 0
   m_RenderingLayers:
   - Default
