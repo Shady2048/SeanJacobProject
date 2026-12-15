@@ -31,6 +31,9 @@ public class BattleController : MonoBehaviour
 
     [Header("Player")]
     public GameObject player;
+    public GameObject AnimatorObj;
+    private Animator playerAnimator;
+
     [Header("Player Position")]
     public Transform playerPosition;
 
@@ -96,6 +99,8 @@ public class BattleController : MonoBehaviour
         
         state = BattleState.START;
         SetupBattle();
+
+        playerAnimator = AnimatorObj.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -126,20 +131,48 @@ public class BattleController : MonoBehaviour
                 break;
 
             case BattleState.PLAYERTURN_SELECT:
+                //if (enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP <= 0)
+                //{
+                //    // If the selected enemy is dead, automatically move to the next alive enemy.
+                //    while (enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP <= 0)
+                //    {
+                //        selectedEnemyIndex++;
+                //        if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0; // Wrap around if we reach the end of the list.
+                //        Debug.Log("selectedEnemyIndex AT START: " + selectedEnemyIndex);
+                //    }
+                //}
+
                 selectionIndicator.transform.position = enemies[selectedEnemyIndex].transform.position + new Vector3(-2, 0, 0);
                 selectionText.text = enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name;
+                
+
                 if (saveState.controls.RPG_UI.enabled)
                 {
                     if(saveState.controls.RPG_UI.Down.WasPressedThisFrame())
                     {
                         selectedEnemyIndex--;
                         if (selectedEnemyIndex < 0) selectedEnemyIndex = enemies.Count - 1;
-                        
+                        Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+
+                        while (enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP <= 0)
+                        {
+                            selectedEnemyIndex--;
+                            if (selectedEnemyIndex < 0) selectedEnemyIndex = enemies.Count - 1;
+                            Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+                        }
                     }
                     if (saveState.controls.RPG_UI.Up.WasPressedThisFrame())
                     {
                         selectedEnemyIndex++;
-                        if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;       
+                        if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;
+                        Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+
+                        while (enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP <= 0)
+                        {
+                            selectedEnemyIndex++;
+                            if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;
+                            Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+                        }
                     }
                     if (saveState.controls.RPG_UI.Select.WasPressedThisFrame())
                     {
@@ -335,6 +368,7 @@ public class BattleController : MonoBehaviour
 
     void ACTION_basicAttack()
     {
+        playerAnimator.SetTrigger("Attack");
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2));
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
@@ -347,7 +381,7 @@ public class BattleController : MonoBehaviour
 
     void ACTION_skilledAttack()
     {
-        (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 2 + Random.Range(-2, 2));
+        (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 10 + Random.Range(-2, 2));
         player.GetComponent<Entity>().data.SP -= 4;
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
@@ -372,24 +406,34 @@ public class BattleController : MonoBehaviour
 
 
     void enemyTurn()
-    {
+    { 
+        if(enemies[attackingEnemyIndex].GetComponent<Entity>().data.HP <= 0)
+        {
+            state = BattleState.ENEMYTURN_CHECK; // Skip dead enemies and check the next one.
+            if (attackingEnemyIndex == selectedEnemyIndex)
+            {
+                selectedEnemyIndex = (selectedEnemyIndex + 1) % enemies.Count; // Move selection to the next enemy if the selected one is dead.
+            }
+            return;
+        }
+
         (int dmg, bool isDead) dmgResult = player.GetComponent<Entity>().Damage(enemies[attackingEnemyIndex].GetComponent<Entity>().data.Attack + Random.Range(-2,2));
         UpdateMenus();
         state = BattleState.ENEMYTURN_ACTION;
-        
-        if(player.GetComponent<Entity>().data.HP <= 0)
+
+        if (player.GetComponent<Entity>().data.HP <= 0) // player dead
         {
             reportBattleUpdate(
                 enemies[attackingEnemyIndex].GetComponent<Entity>().data.Name + " attacks " + player.GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage! ",
                 BattleState.PLAYER_LOST
                 );
         }
-        else
+        else // check next enemy
         {
             reportBattleUpdate(
                 enemies[attackingEnemyIndex].GetComponent<Entity>().data.Name + " attacks " + player.GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
                 BattleState.ENEMYTURN_CHECK
-                );
+            );
         }
 
     }
