@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     private BoxCollider2D boxCollider;
     public SwordMechanics swordActions;
     private Animator animator;
+    private Animator spriteAnimator;
 
     //entity stats
     private Entity stats;
@@ -33,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         stats = GetComponent<Entity>();
         animator = GetComponent<Animator>();
+        spriteAnimator = transform.Find("PlayerSprite").GetComponent<Animator>();
 
         //enable player controls
         saveState.controls.Player.Enable();
@@ -44,7 +46,10 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         //update movement
-        if(Time.time >= stopKnockback){rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, rb.linearVelocity.y);}
+        if(Time.time >= stopKnockback){
+            rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, rb.linearVelocity.y);
+            if(horizontalMovement != 0) spriteAnimator.SetBool("IsRunning", true); else spriteAnimator.SetBool("IsRunning", false);
+        }
 
         //update sword position
         swordActions.flipPosition(horizontalMovement);
@@ -58,20 +63,31 @@ public class PlayerMovement : MonoBehaviour
 
         //for easy input control
         if(saveState.controls.Player.enabled){
-            if(saveState.controls.Player.Pause.WasPressedThisFrame()){
-                //Debug.Log();
-            }
+            //
         }
 
         if(saveState.controls.Player.enabled && !saveState.isPaused){
-            if(saveState.controls.Player.Attack.IsPressed()){
-                animator.SetBool("isAttacking", true);
-            }else{
-                animator.SetBool("isAttacking", false);
+            if(saveState.controls.Player.Attack.WasPressedThisFrame()){
+                animator.SetTrigger("isAttacking");
+                spriteAnimator.SetTrigger("IsAttacking");
             }
 
             horizontalMovement = saveState.controls.Player.Move.ReadValue<Vector2>().x;
         }
+
+
+        //for jump animation
+        if(boxCollider.IsTouchingLayers(groundlayer)){
+            spriteAnimator.SetBool("IsFalling", false);
+            spriteAnimator.SetBool("IsJumping", false);
+        }else if(rb.linearVelocity.y < 0){
+            spriteAnimator.SetBool("IsFalling", true);
+            spriteAnimator.SetBool("IsJumping", false);
+        }else if(rb.linearVelocity.y > 0){
+            spriteAnimator.SetBool("IsFalling", false);
+            spriteAnimator.SetBool("IsJumping", true);
+        }
+
     }
 
 
