@@ -4,7 +4,6 @@ public class enemyType1 : MonoBehaviour
 {
     public Rigidbody2D rb;
     private BoxCollider2D boxCollider;
-    private SpriteRenderer sr;
     public enemyBasics eb;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -41,7 +40,6 @@ public class enemyType1 : MonoBehaviour
         boxCollider = GetComponent<BoxCollider2D>();
         rb = GetComponent<Rigidbody2D>();
         stats = GetComponent<Entity>();
-        sr = GetComponent<SpriteRenderer>();
         eb = GetComponent<enemyBasics>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
