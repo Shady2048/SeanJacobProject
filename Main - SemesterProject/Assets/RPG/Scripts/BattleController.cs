@@ -352,7 +352,7 @@ public class BattleController : MonoBehaviour
         if(player.GetComponent<Entity>().data.SP >= 4)
         {
             action = PlayerAction.ATTACK_SKILLED;
-            state = BattleState.PLAYERTURN_SELECT;
+            state = BattleState.PLAYERTURN_ACTION;
             audioSource.PlayOneShot(buttonClickSound);
         }
         else
@@ -411,15 +411,19 @@ public class BattleController : MonoBehaviour
     void ACTION_skilledAttack()
     {
         skilledActionAnimationAndSounds();
-        
 
-        (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 10 + Random.Range(-2, 2));
+        int attackDamage = (player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2)) * 2;
+
+        for(int i = 0; i < enemies.Count; ++i)
+        {
+            (int dmg, bool isDead) dmgResult = enemies[i].GetComponent<Entity>().Damage(attackDamage);
+        }
         player.GetComponent<Entity>().data.SP -= 4;
-        Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
+        //Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
         state = BattleState.PLAYERTURN_ACTION;
         reportBattleUpdate(
-            player.GetComponent<Entity>().data.Name + " strongly attacks " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
+            player.GetComponent<Entity>().data.Name + " strongly attacks all enemies!",
             BattleState.ENEMYTURN_START
             );
 
@@ -438,7 +442,8 @@ public class BattleController : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         playerAnimator.SetTrigger("Attack");
-        enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
+        for (int i = 0; i < enemies.Count; ++i)
+            enemies[i].GetComponent<Animator>().SetTrigger("Hurt");
         audioSource.PlayOneShot(playerAttackSound);
     }
 

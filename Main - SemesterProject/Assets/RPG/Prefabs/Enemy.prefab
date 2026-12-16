@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 2010825281909448489}
   - component: {fileID: 7176177101796431638}
   - component: {fileID: 3704819868944141012}
+  - component: {fileID: 717325054214526327}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -237,7 +238,7 @@ Animator:
   m_GameObject: {fileID: 5204708800099326100}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4c24675cbb2ab8b42a84ff208b941360, type: 2}
+  m_Controller: {fileID: 9100000, guid: 31e6039bbe7bd2a4bb5f387367bb698a, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -249,6 +250,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &717325054214526327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5204708800099326100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60338c3f7ab17c34e88047a87b94df87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyEnemy
 --- !u!1001 &7570402340436320284
 PrefabInstance:
   m_ObjectHideFlags: 0
