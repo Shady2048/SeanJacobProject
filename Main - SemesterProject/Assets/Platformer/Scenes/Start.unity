@@ -505,6 +505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   playerStats: {fileID: 11400000, guid: 2da3929366ec0c04a8dd403a17297500, type: 2}
+  NextScene: How TO
 --- !u!4 &1047603822
 Transform:
   m_ObjectHideFlags: 0

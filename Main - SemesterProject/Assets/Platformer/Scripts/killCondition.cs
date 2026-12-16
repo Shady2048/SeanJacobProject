@@ -40,6 +40,7 @@ public class killCondition : MonoBehaviour
                 if(tileCollider != null) tileCollider.enabled = false;
                 if(rb != null) rb.simulated = false;
                 isSwitched = true;
+                SetDirectChildrenActive(false);
             }
 
             if(createOnDeath && !isSwitched && linkedStats.data.HP <= 0){
@@ -49,7 +50,16 @@ public class killCondition : MonoBehaviour
                 if(tileCollider != null) tileCollider.enabled = true;
                 if(rb != null) rb.simulated = true;
                 isSwitched = true;
+                SetDirectChildrenActive(true);
             }
+        }
+    }
+
+    public void SetDirectChildrenActive(bool isActive)
+    {
+        for (int i = 0; i < transform.childCount; i++) //
+        {
+            transform.GetChild(i).gameObject.SetActive(isActive); //
         }
     }
 }

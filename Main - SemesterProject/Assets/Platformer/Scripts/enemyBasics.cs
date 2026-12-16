@@ -41,7 +41,7 @@ public class enemyBasics : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player")){
             collision.gameObject.GetComponent<Entity>().Damage(stats.data.Attack); //maybe update to be a seperate attack value for platformer later for balancing reasons
-            Debug.Log(collision.gameObject.GetComponent<Entity>().data.HP);
+            //Debug.Log(collision.gameObject.GetComponent<Entity>().data.HP); - for player health update debuging
         }
     }
 
@@ -72,6 +72,15 @@ public class enemyBasics : MonoBehaviour
         if(rb != null) rb.simulated = false;
         boxCollider.enabled = false;
         stats.data.isInBattle = false;
+        SetDirectChildrenActive(false);
+    }
+
+    public void SetDirectChildrenActive(bool isActive)
+    {
+        for (int i = 0; i < transform.childCount; i++) //
+        {
+            transform.GetChild(i).gameObject.SetActive(isActive); //
+        }
     }
 
 }
