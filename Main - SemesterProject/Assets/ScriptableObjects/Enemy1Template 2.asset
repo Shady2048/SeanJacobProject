@@ -21,4 +21,7 @@ MonoBehaviour:
   Attack: 4
   Defense: 0
   lastPos: {x: 0, y: 0, z: 0}
+  headingIsLeft: 0
   isInBattle: 0
+  canBattle: 1
+  RPGAnimationController: {fileID: 9100000, guid: 31e6039bbe7bd2a4bb5f387367bb698a, type: 2}

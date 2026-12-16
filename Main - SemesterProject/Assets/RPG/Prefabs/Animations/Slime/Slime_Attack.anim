@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: RPG_BigMushroom_Idle
+  m_Name: Slime_Attack
   serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
@@ -21,19 +21,23 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -654737500350741434, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: -3485743612348629120, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     - time: 0.083333336
-      value: {fileID: -7095357931098475539, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: -3485743612348629120, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     - time: 0.16666667
-      value: {fileID: 2163288782968092727, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: 3830655869058145915, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     - time: 0.25
-      value: {fileID: -4210055123308685074, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: -1432040311929907225, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     - time: 0.33333334
-      value: {fileID: -9004658040723243172, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: -6096366944354514909, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     - time: 0.41666666
-      value: {fileID: 920352064709726215, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: -1287800679420486785, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     - time: 0.5
-      value: {fileID: -8565668554048287875, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+      value: {fileID: 7898128626983537930, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - time: 0.5833333
+      value: {fileID: 449350709266946682, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - time: 0.6666667
+      value: {fileID: -6440599390700953123, guid: 5e39615547e8539409a4907c950084b1, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -57,19 +61,21 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: -654737500350741434, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
-    - {fileID: -7095357931098475539, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
-    - {fileID: 2163288782968092727, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
-    - {fileID: -4210055123308685074, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
-    - {fileID: -9004658040723243172, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
-    - {fileID: 920352064709726215, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
-    - {fileID: -8565668554048287875, guid: 74cb42613353b9d409a40583fa94f447, type: 3}
+    - {fileID: -3485743612348629120, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: -3485743612348629120, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: 3830655869058145915, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: -1432040311929907225, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: -6096366944354514909, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: -1287800679420486785, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: 7898128626983537930, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: 449350709266946682, guid: 5e39615547e8539409a4907c950084b1, type: 3}
+    - {fileID: -6440599390700953123, guid: 5e39615547e8539409a4907c950084b1, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.5833333
+    m_StopTime: 0.75
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

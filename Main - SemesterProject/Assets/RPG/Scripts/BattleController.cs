@@ -90,6 +90,12 @@ public class BattleController : MonoBehaviour
         {
             GameObject newEnemy = Instantiate(enemyPrefab, Vector3.zero, Quaternion.identity);
             newEnemy.GetComponent<Entity>().data = enemyData[i];
+
+            if(enemyData[i].RPGAnimationController != null)
+            {
+                newEnemy.GetComponent<Animator>().runtimeAnimatorController = enemyData[i].RPGAnimationController;
+            }
+
             enemies.Add(newEnemy);
         }
     }
