@@ -885,6 +885,8 @@ MonoBehaviour:
   battleUpdateText: {fileID: 17120980}
   playerDamageSound: {fileID: 8300000, guid: 3a0444568a59fcb41b65db20d40c07e4, type: 3}
   playerAttackSound: {fileID: 8300000, guid: ae7b718e0e284f048af99169941b8538, type: 3}
+  healSound: {fileID: 8300000, guid: bd83a7c10217f0440ad2e78c4ccedc3f, type: 3}
+  buttonClickSound: {fileID: 8300000, guid: 5b9d145a5e6ead64f8fd6aa57d393954, type: 3}
   enemyData: []
 --- !u!4 &296101292
 Transform:
@@ -3193,6 +3195,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3555396586001867263, guid: 4b638fda941f829408fea74895d3478d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3555396586001867263, guid: 4b638fda941f829408fea74895d3478d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.61
       objectReference: {fileID: 0}
@@ -3230,6 +3236,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3555396586001867263, guid: 4b638fda941f829408fea74895d3478d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3555396586001867263, guid: 4b638fda941f829408fea74895d3478d, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6592384244874297539, guid: 4b638fda941f829408fea74895d3478d, type: 3}

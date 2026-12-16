@@ -81,6 +81,8 @@ public class BattleController : MonoBehaviour
     [Header("Audio")]
     public AudioClip playerDamageSound;
     public AudioClip playerAttackSound;
+    public AudioClip healSound;
+    public AudioClip buttonClickSound;
     private AudioSource audioSource;
 
     private bool playerActionTaken = false; //just used to make sure the player action function only is called once.
@@ -214,6 +216,10 @@ public class BattleController : MonoBehaviour
             case BattleState.PLAYERTURN_RUN:
                 reportBattleUpdate(player.GetComponent<Entity>().data.Name + " ran away!", BattleState.ENDPREMATURE);
 
+                playerAnimator.SetTrigger("Run");
+                player.transform.localScale = new Vector3(-4, 4, 4); // Flip the player to face left when running away.
+                player.transform.position += new Vector3(-0.01f, 0, 0); // Move the player to the left when running away.
+
                 break;
             case BattleState.ENEMYTURN_START:
                 if (areAllEnemiesDead())
@@ -336,6 +342,8 @@ public class BattleController : MonoBehaviour
         Debug.Log("Pressed Fight");
         action = PlayerAction.ATTACK_BASIC;
 
+        audioSource.PlayOneShot(buttonClickSound);
+
         state = BattleState.PLAYERTURN_SELECT;
     }
     public void onSkillsButtonClicked()
@@ -345,6 +353,7 @@ public class BattleController : MonoBehaviour
         {
             action = PlayerAction.ATTACK_SKILLED;
             state = BattleState.PLAYERTURN_SELECT;
+            audioSource.PlayOneShot(buttonClickSound);
         }
         else
         {
@@ -356,11 +365,13 @@ public class BattleController : MonoBehaviour
     {
         action = PlayerAction.ITEM;
         state = BattleState.PLAYERTURN_ACTION;
+        audioSource.PlayOneShot(buttonClickSound);
         // dont need a selection state for items, since there is only one item for now.
     }
     public void onRunButtonClicked()
     {
         Debug.Log("Pressed Run");
+        audioSource.PlayOneShot(buttonClickSound);
         state = BattleState.PLAYERTURN_RUN;
     }
 
@@ -399,8 +410,7 @@ public class BattleController : MonoBehaviour
 
     void ACTION_skilledAttack()
     {
-        playerAnimator.SetTrigger("Attack");
-        enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
+        skilledActionAnimationAndSounds();
         
 
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 10 + Random.Range(-2, 2));
@@ -413,23 +423,38 @@ public class BattleController : MonoBehaviour
             BattleState.ENEMYTURN_START
             );
 
-        audioSource.pitch = -1f; // Increase pitch for a more intense sound effect
-        audioSource.PlayOneShot(playerAttackSound);
-        audioSource.pitch = 1.0f; // Reset pitch back to normal
 
+    }
+
+    void skilledActionAnimationAndSounds()
+    {
+        StartCoroutine(skilledAnimationAndSoundsIENUM(0.0f));
+        StartCoroutine(skilledAnimationAndSoundsIENUM(0.3f));
+        StartCoroutine(skilledAnimationAndSoundsIENUM(0.6f));
+
+    }
+
+    IEnumerator skilledAnimationAndSoundsIENUM(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        playerAnimator.SetTrigger("Attack");
+        enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
+        audioSource.PlayOneShot(playerAttackSound);
     }
 
     void ACTION_item()
     {
-        playerFlash(Color.green);
+        playerFlash(Color.blue);
 
-        int heal = 8;
+        int heal = Random.Range(7,13);
         player.GetComponent<Entity>().data.SP -= 2;
-        Debug.Log("Pressed Items");
+        //Debug.Log("Pressed Items");
         player.GetComponent<Entity>().Heal(heal);
         reportBattleUpdate(player.GetComponent<Entity>().data.Name + " healed " + heal + " HP!", BattleState.ENEMYTURN_START);
         UpdateMenus();
         state = BattleState.PLAYERTURN_ACTION;
+
+        audioSource.PlayOneShot(healSound);
     }
 
 
@@ -490,7 +515,7 @@ public class BattleController : MonoBehaviour
     {
         for(int i = 0; i < enemyData.Count; ++i)
         {
-            Debug.Log("Checking enemy data: " + enemyData[i].Name);
+            //Debug.Log("Checking enemy data: " + enemyData[i].Name);
             if (enemyData[i].isInBattle)
             {
                 enemyData[i].isInBattle = false;  
@@ -503,7 +528,7 @@ public class BattleController : MonoBehaviour
     void reportBattleUpdate(string update, BattleState nextState)
     {
         battleUpdateText.text = update;
-        Debug.Log(update);
+        //Debug.Log(update);
         StartCoroutine(reportBattleUpdateIENUM(nextState));
     }
     private IEnumerator reportBattleUpdateIENUM(BattleState nextState)
