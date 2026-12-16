@@ -19,6 +19,7 @@ public class saveState : MonoBehaviour
     }
 
     public List<myPair> enemies;
+    public List<Vector2> collectedItems;
 
     public static bool returning = false;
     public static bool leaving = false;
@@ -103,6 +104,7 @@ public class saveState : MonoBehaviour
 
     public void clearAllEnemyData(){
         enemies.Clear();
+        collectedItems.Clear();
     }
 
     public static void PauseGame()
@@ -117,5 +119,9 @@ public class saveState : MonoBehaviour
         }
 
         isPaused = !isPaused;
+    }
+
+    public void destroyItem(Vector2 position){
+        collectedItems.Add(position);
     }
 }
