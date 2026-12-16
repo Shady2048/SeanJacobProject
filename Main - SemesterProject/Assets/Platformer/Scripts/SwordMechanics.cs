@@ -7,10 +7,15 @@ public class SwordMechanics : MonoBehaviour
     //entity stats
     private Entity stats;
 
+    //enemy sound effects
+    public AudioClip damageDeltSound;
+    private AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         stats = GetComponentInParent<Entity>();
+        audioSource = GetComponentInParent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -34,10 +39,11 @@ public class SwordMechanics : MonoBehaviour
         // Check if the colliding object is tagged as an Enemy
         if (trigger.gameObject.CompareTag("enemy"))
         {
+            audioSource.PlayOneShot(damageDeltSound);
             trigger.gameObject.GetComponent<Entity>().Damage(stats.data.Attack); //maybe update to be a seperate attack value for platformer later for balancing reasons
-            Debug.Log(trigger.gameObject.GetComponent<Entity>().data.HP);
+            //Debug.Log(trigger.gameObject.GetComponent<Entity>().data.HP);  //uncoment to debug and see enemy health in debug log
             if(trigger.gameObject.GetComponent<Entity>().data.HP <= 0){
-                trigger.gameObject.GetComponent<enemyBasics>().killEnemy(); //update later to be more of a general enemy script
+                trigger.gameObject.GetComponent<enemyBasics>().killEnemy();
             }
             
         }
