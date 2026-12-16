@@ -1,3 +1,4 @@
+using UnityEditor.Animations;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EntityDataSO", menuName = "Scriptable Objects/EntityDataSO")]
@@ -16,4 +17,5 @@ public class EntityDataSO : ScriptableObject
     public bool headingIsLeft = false;
     public bool isInBattle = false;
     public bool canBattle = true;
+    public AnimatorController RPGAnimationController;
 }

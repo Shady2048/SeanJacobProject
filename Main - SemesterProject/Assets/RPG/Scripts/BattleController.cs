@@ -7,23 +7,26 @@ using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 // hi jacob :)
-enum BattleState { START, PLAYERTURN_START, PLAYERTURN_SELECT, PLAYERTURN_ACTION, PLAYERTURN_RUN, ENEMYTURN_START, ENEMYTURN_ACTION, ENEMYTURN_CHECK, PLAYER_LOST, ENDWIN, ENDLOSE, ENDPREMATURE };
-/*
-START: First State, used to set up the fight before player is allowed to take action.
-PLAYERTURN_START: Player Starts turn.
-PLAYERTURN_SELECT: Player is selecting a target
-PLAYERTURN_ACTION: Player has chosen an action, waiting for the action to finish.
-PLAYERTURN_RUN: Player chooses to run from battle.
-ENEMYTURN_START: Enemy Starts turn.
-ENEMYTURN_ACTION: Enemy attacks happen
-ENEMYTURN_CHECK: Check if there is another enemy.
-ENDWIN: Player has won the battle.
-ENDLOSE: Player has lost the battle.
-ENDPREMATURE: Player leaves battle by running, or Enemy has forced player out of battle.
-*/
-
-enum PlayerAction { ATTACK_BASIC, ATTACK_SKILLED, ITEM };
-// Temporarily really basic.
+enum BattleState { 
+    START, //First State, used to set up the fight before player is allowed to take action.
+    PLAYERTURN_START, // Player Starts turn.
+    PLAYERTURN_SELECT, // Player is selecting a target
+    PLAYERTURN_ACTION, // Player has chosen an action, waiting for the action to finish.
+    PLAYERTURN_RUN, // Player chooses to run from battle.
+    ENEMYTURN_START, // Enemy Starts turn.
+    ENEMYTURN_ACTION,  // Enemy attacks happen 
+    ENEMYTURN_CHECK, // Check if there is another enemy.
+    PLAYER_LOST, // Player has lost the battle.
+    ENDWIN, // Player has won the battle.
+    ENDLOSE, // Player has lost the battle.
+    ENDPREMATURE  // Player leaves battle by running, or Enemy has forced player out of battle.
+};
+// Action chosen by the player, used to determine what action to take during the PLAYERTURN_ACTION state.
+enum PlayerAction { 
+    ATTACK_BASIC, 
+    ATTACK_SKILLED, 
+    ITEM 
+};
 public class BattleController : MonoBehaviour
 {
     BattleState state;
@@ -369,6 +372,8 @@ public class BattleController : MonoBehaviour
     void ACTION_basicAttack()
     {
         playerAnimator.SetTrigger("Attack");
+        enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
+
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2));
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
@@ -381,6 +386,7 @@ public class BattleController : MonoBehaviour
 
     void ACTION_skilledAttack()
     {
+        playerAnimator.SetTrigger("Attack");
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 10 + Random.Range(-2, 2));
         player.GetComponent<Entity>().data.SP -= 4;
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
@@ -415,7 +421,11 @@ public class BattleController : MonoBehaviour
                 selectedEnemyIndex = (selectedEnemyIndex + 1) % enemies.Count; // Move selection to the next enemy if the selected one is dead.
             }
             return;
+
         }
+
+        
+        enemies[attackingEnemyIndex].GetComponent<Animator>().SetTrigger("Attack");
 
         (int dmg, bool isDead) dmgResult = player.GetComponent<Entity>().Damage(enemies[attackingEnemyIndex].GetComponent<Entity>().data.Attack + Random.Range(-2,2));
         UpdateMenus();
