@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement; // Required for scene switching
 
+
 public class StartScreen : MonoBehaviour
 {
 
     public EntityDataSO playerStats;
+    public string NextScene = "Platformer";
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,9 +24,8 @@ public class StartScreen : MonoBehaviour
                 saveState.isPaused = false;
                 playerStats.HP = playerStats.MaxHP;
                 playerStats.SP = playerStats.MaxSP;
-                saveState.controls.TransitionScreens.Disable();
-                if(SceneManager.GetActiveScene().name == "Start") SceneManager.LoadScene("How To");
-                else SceneManager.LoadScene("Platformer");
+                saveState.controls.TransitionScreens.Disable(); 
+                SceneManager.LoadScene(NextScene);
             }
         }
     }
