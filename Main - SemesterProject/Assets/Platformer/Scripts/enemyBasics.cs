@@ -21,7 +21,6 @@ public class enemyBasics : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         stats = GetComponent<Entity>();
         sr = GetComponent<SpriteRenderer>();
-
     
 
         //if enemy dead upon return, kill it

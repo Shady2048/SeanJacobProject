@@ -4,21 +4,21 @@ using UnityEngine.SceneManagement; // Required for scene switching
 
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Components")]
+    public SwordMechanics swordActions;
     private Rigidbody2D rb;
     private BoxCollider2D boxCollider;
-    public SwordMechanics swordActions;
     private Animator animator;
     private Animator spriteAnimator;
 
     public BoxCollider2D swordCollider;
     public BoxCollider2D groundCollider;
 
-    //entity stats
+    [Header("entity stats")]
+    public float moveSpeed = 10f;
     private Entity stats;
 
-    public float moveSpeed = 10f;
-
-    float horizontalMovement;
+    private float horizontalMovement;
 
     public float jumpSpeed = 5f;
     public float maxVertical = 5f;
@@ -27,17 +27,25 @@ public class PlayerMovement : MonoBehaviour
 
     public LayerMask groundlayer;
 
-    //UI info
+    [Header("UI info")]
     public GameObject UIPannel;
 
-    //knockback vars
+    [Header("knockback vars")]
     public float knockbackDuration = 0.2f;
     private float stopKnockback = 0f;
     private Vector2 knockbackDirection;
 
-    //attack delay
+    [Header("attack delay")]
     public float attackDuration = 1.0f;
     private float nextAttack = 0f;
+
+    [Header("sound effects")]
+    public AudioClip jumpSound;
+    public AudioClip attackSound;
+    public AudioClip damageDeltSound;
+    private AudioSource audioSource;
+    
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,6 +56,7 @@ public class PlayerMovement : MonoBehaviour
         stats = GetComponent<Entity>();
         animator = GetComponent<Animator>();
         spriteAnimator = transform.Find("PlayerSprite").GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
 
         //enable player controls
         saveState.controls.Player.Enable();
@@ -81,6 +90,7 @@ public class PlayerMovement : MonoBehaviour
 
         if(saveState.controls.Player.enabled && !saveState.isPaused){
             if(saveState.controls.Player.Attack.WasPressedThisFrame() && Time.time >= nextAttack){
+                audioSource.PlayOneShot(attackSound);
                 animator.SetTrigger("isAttacking");
                 spriteAnimator.SetTrigger("IsAttacking");
                 nextAttack = Time.time + attackDuration;
@@ -115,6 +125,7 @@ public class PlayerMovement : MonoBehaviour
         if(context.started && groundCollider.IsTouchingLayers(groundlayer) && !saveState.isPaused)
         {
             rb.AddForce(Vector2.up * jumpSpeed, ForceMode2D.Impulse);
+            audioSource.PlayOneShot(jumpSound);
         }
 
         if(context.canceled && !saveState.isPaused)
@@ -128,6 +139,8 @@ public class PlayerMovement : MonoBehaviour
         // Check if the colliding object is tagged as an Enemy
         if (collision.gameObject.CompareTag("enemy"))
         {
+            audioSource.PlayOneShot(damageDeltSound);
+
             // Calculate direction away from the enemy
             Vector2 knockbackDirection = (transform.position - collision.transform.position).normalized;
 
