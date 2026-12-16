@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator spriteAnimator;
 
     public BoxCollider2D swordCollider;
+    public BoxCollider2D groundCollider;
 
     //entity stats
     private Entity stats;
@@ -90,7 +91,7 @@ public class PlayerMovement : MonoBehaviour
 
 
         //for jump animation
-        if(boxCollider.IsTouchingLayers(groundlayer)){
+        if(groundCollider.IsTouchingLayers(groundlayer)){
             spriteAnimator.SetBool("IsFalling", false);
             spriteAnimator.SetBool("IsJumping", false);
             rb.gravityScale = 1f;
@@ -111,9 +112,14 @@ public class PlayerMovement : MonoBehaviour
 
     public void jump(InputAction.CallbackContext context)
     {
-        if(context.started && boxCollider.IsTouchingLayers(groundlayer) && !saveState.isPaused)
+        if(context.started && groundCollider.IsTouchingLayers(groundlayer) && !saveState.isPaused)
         {
             rb.AddForce(Vector2.up * jumpSpeed, ForceMode2D.Impulse);
+        }
+
+        if(context.canceled && !saveState.isPaused)
+        {
+            if(rb.linearVelocity.y > 0) rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y/2);
         }
     }
 
