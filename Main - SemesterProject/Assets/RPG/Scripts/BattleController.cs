@@ -78,6 +78,11 @@ public class BattleController : MonoBehaviour
     [Header("Battle Update Text")]
     public TextMeshProUGUI battleUpdateText;
 
+    [Header("Audio")]
+    public AudioClip playerDamageSound;
+    public AudioClip playerAttackSound;
+    private AudioSource audioSource;
+
     private bool playerActionTaken = false; //just used to make sure the player action function only is called once.
 
     public List<EntityDataSO> enemyData;
@@ -105,7 +110,8 @@ public class BattleController : MonoBehaviour
     {
         saveState.controls.RPG_UI.Enable(); // Make sure to disable RPG controls when this scene finishes.
 
-        
+        audioSource = GetComponent<AudioSource>();
+
         state = BattleState.START;
         SetupBattle();
 
@@ -379,6 +385,7 @@ public class BattleController : MonoBehaviour
     {
         playerAnimator.SetTrigger("Attack");
         enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
+        audioSource.PlayOneShot(playerAttackSound);
 
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2));
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
@@ -393,6 +400,9 @@ public class BattleController : MonoBehaviour
     void ACTION_skilledAttack()
     {
         playerAnimator.SetTrigger("Attack");
+        enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
+        
+
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack * 10 + Random.Range(-2, 2));
         player.GetComponent<Entity>().data.SP -= 4;
         Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
@@ -402,10 +412,17 @@ public class BattleController : MonoBehaviour
             player.GetComponent<Entity>().data.Name + " strongly attacks " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
             BattleState.ENEMYTURN_START
             );
+
+        audioSource.pitch = -1f; // Increase pitch for a more intense sound effect
+        audioSource.PlayOneShot(playerAttackSound);
+        audioSource.pitch = 1.0f; // Reset pitch back to normal
+
     }
 
     void ACTION_item()
     {
+        playerFlash(Color.green);
+
         int heal = 8;
         player.GetComponent<Entity>().data.SP -= 2;
         Debug.Log("Pressed Items");
@@ -432,6 +449,8 @@ public class BattleController : MonoBehaviour
 
         
         enemies[attackingEnemyIndex].GetComponent<Animator>().SetTrigger("Attack");
+        audioSource.PlayOneShot(playerDamageSound);
+        playerFlash(Color.red);
 
         (int dmg, bool isDead) dmgResult = player.GetComponent<Entity>().Damage(enemies[attackingEnemyIndex].GetComponent<Entity>().data.Attack + Random.Range(-2,2));
         UpdateMenus();
@@ -491,5 +510,18 @@ public class BattleController : MonoBehaviour
     { 
         yield return new WaitForSeconds(2f);
         state = nextState;
+    }
+
+    void playerFlash(Color color)
+    {
+        StartCoroutine(playerFlashIENUM(color));
+    }
+
+    IEnumerator playerFlashIENUM(Color color)
+    { 
+        Color originalColor = AnimatorObj.GetComponent<SpriteRenderer>().color;
+        AnimatorObj.GetComponent<SpriteRenderer>().color = color;
+        yield return new WaitForSeconds(0.2f);
+        AnimatorObj.GetComponent<SpriteRenderer>().color = originalColor;
     }
 }

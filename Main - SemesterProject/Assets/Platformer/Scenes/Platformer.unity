@@ -2422,6 +2422,9 @@ MonoBehaviour:
   UIPannel: {fileID: 383301678}
   knockbackDuration: 0.2
   attackDuration: 0.5
+  jumpSound: {fileID: 0}
+  attackSound: {fileID: 0}
+  damageDeltSound: {fileID: 0}
 --- !u!114 &1154180446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3007,6 +3010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96e81ebc1ea888f44951446689deaac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  damageDeltSound: {fileID: 0}
 --- !u!61 &1292278792
 BoxCollider2D:
   m_ObjectHideFlags: 0
