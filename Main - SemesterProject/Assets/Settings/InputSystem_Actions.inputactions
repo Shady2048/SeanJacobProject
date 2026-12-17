@@ -1126,6 +1126,17 @@
                 },
                 {
                     "name": "",
+                    "id": "4ab01350-f47a-4f13-a2f9-78b1142c8337",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Start",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "aea9ad38-d85f-4a23-abd3-1b75ca26e4a1",
                     "path": "<Keyboard>/z",
                     "interactions": "",
