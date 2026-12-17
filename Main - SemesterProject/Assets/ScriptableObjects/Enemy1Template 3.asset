@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133d7df9d401a4846aabdec81457dba3, type: 3}
   m_Name: Enemy1Template 3
   m_EditorClassIdentifier: Assembly-CSharp::EntityDataSO
-  Name: Enemy1.3
+  Name: Big Shroom
   IDName: Enemy1.3
   MaxHP: 50
   HP: 50
@@ -21,4 +21,7 @@ MonoBehaviour:
   Attack: 7
   Defense: 0
   lastPos: {x: 0, y: 0, z: 0}
+  headingIsLeft: 0
   isInBattle: 0
+  canBattle: 1
+  RPGAnimationController: {fileID: 0}

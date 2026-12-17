@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133d7df9d401a4846aabdec81457dba3, type: 3}
   m_Name: B3.2 Enemy2Template 1
   m_EditorClassIdentifier: Assembly-CSharp::EntityDataSO
-  Name: Enemy2.1
+  Name: Slime
   IDName: Enemy2.1 B3.2
   MaxHP: 30
   HP: 30
