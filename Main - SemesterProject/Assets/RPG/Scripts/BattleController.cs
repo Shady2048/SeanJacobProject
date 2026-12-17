@@ -81,9 +81,32 @@ public class BattleController : MonoBehaviour
     [Header("Audio")]
     public AudioClip playerDamageSound;
     public AudioClip playerAttackSound;
+    private AudioSource audioSource;
     public AudioClip healSound;
     public AudioClip buttonClickSound;
-    private AudioSource audioSource;
+
+
+    public class minMaxRange
+    {
+        public int min;
+        public int max;
+    }
+
+
+    [Header("RPG Random Ranges")]
+    public int playerAtkDMGRangeMIN = -2;
+    public int playerAtkDMGRangeMAX = 5;
+    public int playerSkilledAtkDMGRangeMIN = -2;
+    public int playerSkilledAtkDMGRangeMAX = 3;
+    public int playerSkilledAttackMult = 2;
+    public int playerSkilledSPCost = 4;
+    public int playerHealRangeMIN = 7;
+    public int playerHealRangeMAX = 13;
+    public int playerRecoverSPCost = 2;
+    public int playerCritChance = 25; // out of 100
+    public int playerCritMult = 3;
+
+
 
     private bool playerActionTaken = false; //just used to make sure the player action function only is called once.
 
@@ -318,7 +341,7 @@ public class BattleController : MonoBehaviour
     {
         playerStatUIPrefab.GetComponent<PlayerStatUI>().UpdateUI();
 
-        if(player.GetComponent<Entity>().data.SP >= 4)
+        if(player.GetComponent<Entity>().data.SP >= playerSkilledSPCost)
         {
             skillsButton.interactable = true;
         }
@@ -327,7 +350,7 @@ public class BattleController : MonoBehaviour
             skillsButton.interactable = false;
         }
 
-        if (player.GetComponent<Entity>().data.SP >= 2)
+        if (player.GetComponent<Entity>().data.SP >= playerRecoverSPCost)
         {
             itemsButton.interactable = true;
         }
@@ -356,7 +379,7 @@ public class BattleController : MonoBehaviour
     public void onSkillsButtonClicked()
     {
         //Debug.Log("Pressed Skills");
-        if(player.GetComponent<Entity>().data.SP >= 4)
+        if(player.GetComponent<Entity>().data.SP >= playerSkilledSPCost)
         {
             action = PlayerAction.ATTACK_SKILLED;
             state = BattleState.PLAYERTURN_ACTION;
@@ -405,12 +428,15 @@ public class BattleController : MonoBehaviour
         enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
         audioSource.PlayOneShot(playerAttackSound);
 
-        (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2));
+        bool crit = rollForCrit();
+
+        
+        (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(playerAtkDMGRangeMIN, playerAtkDMGRangeMAX * (crit ? playerCritMult : 1)));
         //Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
         state = BattleState.PLAYERTURN_ACTION;
         reportBattleUpdate(
-            player.GetComponent<Entity>().data.Name + " attacks " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!",
+            player.GetComponent<Entity>().data.Name + " attacks " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name + " for " + dmgResult.dmg + " damage!" + (crit ? " It's a Critical Hit!" : ""),
             BattleState.ENEMYTURN_START
             );
     }
@@ -419,18 +445,20 @@ public class BattleController : MonoBehaviour
     {
         skilledActionAnimationAndSounds();
 
-        int attackDamage = (player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2)) * 2;
+        bool crit = rollForCrit();
+
+        int attackDamage = (player.GetComponent<Entity>().data.Attack + Random.Range(playerSkilledAtkDMGRangeMIN, playerSkilledAtkDMGRangeMAX)) * playerSkilledAttackMult * (crit ? playerCritMult : 1);
 
         for(int i = 0; i < enemies.Count; ++i)
         {
             (int dmg, bool isDead) dmgResult = enemies[i].GetComponent<Entity>().Damage(attackDamage);
         }
-        player.GetComponent<Entity>().data.SP -= 4;
+        player.GetComponent<Entity>().data.SP -= playerSkilledSPCost;
         //Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
         state = BattleState.PLAYERTURN_ACTION;
         reportBattleUpdate(
-            player.GetComponent<Entity>().data.Name + " strongly attacks all enemies!",
+            player.GetComponent<Entity>().data.Name + " strongly attacks all enemies!" + (crit ? " It's a Critical Hit!" : ""),
             BattleState.ENEMYTURN_START
             );
 
@@ -458,8 +486,8 @@ public class BattleController : MonoBehaviour
     {
         playerFlash(Color.blue);
 
-        int heal = Random.Range(7,13);
-        player.GetComponent<Entity>().data.SP -= 2;
+        int heal = Random.Range(playerHealRangeMIN,playerHealRangeMAX);
+        player.GetComponent<Entity>().data.SP -= playerRecoverSPCost;
         //Debug.Log("Pressed Items");
         player.GetComponent<Entity>().Heal(heal);
         reportBattleUpdate(player.GetComponent<Entity>().data.Name + " healed " + heal + " HP!", BattleState.ENEMYTURN_START);
@@ -560,5 +588,10 @@ public class BattleController : MonoBehaviour
         AnimatorObj.GetComponent<SpriteRenderer>().color = color;
         yield return new WaitForSeconds(0.2f);
         AnimatorObj.GetComponent<SpriteRenderer>().color = originalColor;
+    }
+
+    bool rollForCrit()
+    {
+        return Random.Range(1, 100) <= playerCritChance;
     }
 }
