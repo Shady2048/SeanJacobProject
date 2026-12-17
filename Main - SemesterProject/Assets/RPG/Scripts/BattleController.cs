@@ -581,7 +581,7 @@ public class BattleController : MonoBehaviour
     }
     private IEnumerator reportBattleUpdateIENUM(BattleState nextState)
     { 
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1.2f);
         state = nextState;
     }
 
