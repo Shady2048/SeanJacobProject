@@ -22,7 +22,7 @@ MonoBehaviour:
   Defense: 0
   canBattle: 1
   RPGAnimationController: {fileID: 0}
-  lastPos: {x: -14.861514, y: 0.05711063, z: 0}
+  lastPos: {x: 8, y: 24, z: 0}
   headingIsLeft: 0
   isInBattle: 0
   hasUpdatedProgress: 0
