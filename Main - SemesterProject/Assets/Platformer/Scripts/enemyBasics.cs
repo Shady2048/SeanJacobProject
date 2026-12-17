@@ -10,6 +10,7 @@ public class enemyBasics : MonoBehaviour
 
     //entity stats
     private Entity stats;
+    public float knockbackForceToPlayer = 10f;
 
 
 

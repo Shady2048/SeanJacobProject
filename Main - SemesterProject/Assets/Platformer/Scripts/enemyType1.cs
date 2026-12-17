@@ -22,7 +22,6 @@ public class enemyType1 : MonoBehaviour
 
     //knockback vars 
     public float knockbackForce = 10f;
-    public float knockbackForceToPlayer = 10f;
     public float hitTakenknockbackForce = 20f;
     public float knockbackDuration = 0.2f;
     private float stopKnockback = 0f;

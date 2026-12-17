@@ -206,6 +206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyBasics
   rb: {fileID: 0}
+  knockbackForceToPlayer: 25
 --- !u!114 &6215386572175716336
 MonoBehaviour:
   m_ObjectHideFlags: 0
