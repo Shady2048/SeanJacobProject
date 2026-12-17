@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133d7df9d401a4846aabdec81457dba3, type: 3}
   m_Name: Player
   m_EditorClassIdentifier: Assembly-CSharp::EntityDataSO
-  Name: Little Green Guy
+  Name: Kamma
   IDName: Player
   MaxHP: 50
-  HP: -1
-  MaxSP: 9999
-  SP: 9999
+  HP: 50
+  MaxSP: 20
+  SP: 20
   Attack: 5
   Defense: 0
+  canBattle: 1
+  RPGAnimationController: {fileID: 0}
   lastPos: {x: -14.861514, y: 0.05711063, z: 0}
   headingIsLeft: 0
   isInBattle: 0
-  canBattle: 1
+  hasUpdatedProgress: 0
