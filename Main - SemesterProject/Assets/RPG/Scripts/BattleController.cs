@@ -6,6 +6,7 @@ using TMPro;
 using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 // hi jacob :)
 enum BattleState { 
     START, //First State, used to set up the fight before player is allowed to take action.
@@ -52,10 +53,10 @@ public class BattleController : MonoBehaviour
     [Header("Action Menu")]
     public GameObject actionMenu;
     [Header("ActionButtons")]
-    public Button fightButton;
-    public Button skillsButton;
-    public Button itemsButton;
-    public Button runButton;
+    public GameObject fightButton;
+    public GameObject skillsButton;
+    public GameObject itemsButton;
+    public GameObject runButton;
 
     [Header("Selection")]
     public GameObject selectionIndicator;
@@ -171,6 +172,12 @@ public class BattleController : MonoBehaviour
                 playerActionTaken = false; // Reset the player action taken flag for the next turn.
                 battleUpdateText.text = "What will " + player.GetComponent<Entity>().data.Name + " do?";
                 readyToSelect = false;
+
+                if (EventSystem.current.currentSelectedGameObject == null)
+                {
+                    EventSystem.current.SetSelectedGameObject(fightButton);
+                }
+
                 break;
 
             case BattleState.PLAYERTURN_SELECT:
@@ -343,20 +350,20 @@ public class BattleController : MonoBehaviour
 
         if(player.GetComponent<Entity>().data.SP >= playerSkilledSPCost)
         {
-            skillsButton.interactable = true;
+            skillsButton.GetComponent<Button>().interactable = true;
         }
         else
         {
-            skillsButton.interactable = false;
+            skillsButton.GetComponent<Button>().interactable = false;
         }
 
         if (player.GetComponent<Entity>().data.SP >= playerRecoverSPCost)
         {
-            itemsButton.interactable = true;
+            itemsButton.GetComponent<Button>().interactable = true;
         }
         else
         {
-            itemsButton.interactable = false;
+            itemsButton.GetComponent<Button>().interactable = false;
         }
 
         for (int i = 0; i < enemies.Count; i++)

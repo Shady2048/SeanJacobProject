@@ -872,10 +872,10 @@ MonoBehaviour:
   - {fileID: 624375640}
   - {fileID: 534279200}
   actionMenu: {fileID: 2113177851}
-  fightButton: {fileID: 641830108}
-  skillsButton: {fileID: 2053079788}
-  itemsButton: {fileID: 254983668}
-  runButton: {fileID: 1421226541}
+  fightButton: {fileID: 641830106}
+  skillsButton: {fileID: 2053079786}
+  itemsButton: {fileID: 254983666}
+  runButton: {fileID: 1421226539}
   selectionIndicator: {fileID: 398998354}
   selectionPanel: {fileID: 284871343}
   selectionText: {fileID: 1912671672}
@@ -887,6 +887,17 @@ MonoBehaviour:
   playerAttackSound: {fileID: 8300000, guid: ae7b718e0e284f048af99169941b8538, type: 3}
   healSound: {fileID: 8300000, guid: bd83a7c10217f0440ad2e78c4ccedc3f, type: 3}
   buttonClickSound: {fileID: 8300000, guid: 5b9d145a5e6ead64f8fd6aa57d393954, type: 3}
+  playerAtkDMGRangeMIN: -2
+  playerAtkDMGRangeMAX: 5
+  playerSkilledAtkDMGRangeMIN: -2
+  playerSkilledAtkDMGRangeMAX: 3
+  playerSkilledAttackMult: 2
+  playerSkilledSPCost: 4
+  playerHealRangeMIN: 7
+  playerHealRangeMAX: 13
+  playerRecoverSPCost: 2
+  playerCritChance: 25
+  playerCritMult: 3
   enemyData: []
 --- !u!4 &296101292
 Transform:
@@ -1028,6 +1039,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9e1c928a-cfe3-4aef-b475-f72b1a1b2f05
     m_ActionName: 'Player/Pause[/Keyboard/p]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 4ec42ae1-8ce2-4580-babb-86ecd92da47d
+    m_ActionName: 'TransitionScreens/credits[/Keyboard/z]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: UI
