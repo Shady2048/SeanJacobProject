@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: B2.1 Enemy2Template 1
   m_EditorClassIdentifier: Assembly-CSharp::EntityDataSO
   Name: Enemy2.1
-  IDName: Enemy2.1 B2
+  IDName: Enemy2.1 B2.1
   MaxHP: 30
   HP: 30
   MaxSP: 5
