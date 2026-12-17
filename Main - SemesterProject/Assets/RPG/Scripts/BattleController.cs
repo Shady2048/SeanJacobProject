@@ -467,7 +467,7 @@ public class BattleController : MonoBehaviour
         state = BattleState.PLAYERTURN_ACTION;
         reportBattleUpdate(
             player.GetComponent<Entity>().data.Name + " strongly attacks all enemies!" + (crit ? " It's a Critical Hit!" : ""),
-            BattleState.ENEMYTURN_START
+            BattleState.ENEMYTURN_START, 1.7f
             );
 
 
@@ -573,15 +573,15 @@ public class BattleController : MonoBehaviour
         return null;
     }
 
-    void reportBattleUpdate(string update, BattleState nextState)
+    void reportBattleUpdate(string update, BattleState nextState, float delay = 1.2f)
     {
         battleUpdateText.text = update;
         //Debug.Log(update);
         StartCoroutine(reportBattleUpdateIENUM(nextState));
     }
-    private IEnumerator reportBattleUpdateIENUM(BattleState nextState)
+    private IEnumerator reportBattleUpdateIENUM(BattleState nextState, float delay = 1.2f)
     { 
-        yield return new WaitForSeconds(1.2f);
+        yield return new WaitForSeconds(delay);
         state = nextState;
     }
 
