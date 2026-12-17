@@ -171,26 +171,26 @@ public class BattleController : MonoBehaviour
                     {
                         selectedEnemyIndex--;
                         if (selectedEnemyIndex < 0) selectedEnemyIndex = enemies.Count - 1;
-                        Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+                        //Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
 
                         while (enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP <= 0)
                         {
                             selectedEnemyIndex--;
                             if (selectedEnemyIndex < 0) selectedEnemyIndex = enemies.Count - 1;
-                            Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+                            //Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
                         }
                     }
                     if (saveState.controls.RPG_UI.Up.WasPerformedThisFrame())
                     {
                         selectedEnemyIndex++;
                         if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;
-                        Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+                        //Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
 
                         while (enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP <= 0)
                         {
                             selectedEnemyIndex++;
                             if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;
-                            Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
+                            //Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
                         }
                     }
                     if (saveState.controls.RPG_UI.Select.WasPressedThisFrame() && saveState.controls.RPG_UI.Select.IsPressed())
@@ -198,7 +198,7 @@ public class BattleController : MonoBehaviour
                         state = BattleState.PLAYERTURN_ACTION;
                         playerActionTaken = false; // Reset the player action taken flag for the next turn.
 
-                        Debug.Log("Selected Enemy: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name);
+                        //Debug.Log("Selected Enemy: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name);
                     }
                     if(saveState.controls.RPG_UI.Return.WasPerformedThisFrame())
                     {
@@ -346,7 +346,7 @@ public class BattleController : MonoBehaviour
 
     public void onFightButtonClicked()
     {
-        Debug.Log("Pressed Fight");
+        //Debug.Log("Pressed Fight");
         action = PlayerAction.ATTACK_BASIC;
 
         audioSource.PlayOneShot(buttonClickSound);
@@ -355,7 +355,7 @@ public class BattleController : MonoBehaviour
     }
     public void onSkillsButtonClicked()
     {
-        Debug.Log("Pressed Skills");
+        //Debug.Log("Pressed Skills");
         if(player.GetComponent<Entity>().data.SP >= 4)
         {
             action = PlayerAction.ATTACK_SKILLED;
@@ -364,7 +364,7 @@ public class BattleController : MonoBehaviour
         }
         else
         {
-            Debug.Log("Not enough SP");
+            //Debug.Log("Not enough SP");
         }
 
     }
@@ -377,7 +377,7 @@ public class BattleController : MonoBehaviour
     }
     public void onRunButtonClicked()
     {
-        Debug.Log("Pressed Run");
+        //Debug.Log("Pressed Run");
         audioSource.PlayOneShot(buttonClickSound);
         state = BattleState.PLAYERTURN_RUN;
     }
@@ -406,7 +406,7 @@ public class BattleController : MonoBehaviour
         audioSource.PlayOneShot(playerAttackSound);
 
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(-2, 2));
-        Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
+        //Debug.Log("Enemy HP: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.HP);
         UpdateMenus();
         state = BattleState.PLAYERTURN_ACTION;
         reportBattleUpdate(
