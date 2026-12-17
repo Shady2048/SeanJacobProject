@@ -24,4 +24,4 @@ MonoBehaviour:
   headingIsLeft: 0
   isInBattle: 0
   canBattle: 1
-  RPGAnimationController: {fileID: 9100000, guid: 31e6039bbe7bd2a4bb5f387367bb698a, type: 2}
+  RPGAnimationController: {fileID: 9100000, guid: 4c24675cbb2ab8b42a84ff208b941360, type: 2}
