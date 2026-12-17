@@ -405,6 +405,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreen
   playerStats: {fileID: 11400000, guid: 2da3929366ec0c04a8dd403a17297500, type: 2}
+  NextScene: Platformer
+  fromStart: 0
 --- !u!1 &1218514332
 GameObject:
   m_ObjectHideFlags: 0

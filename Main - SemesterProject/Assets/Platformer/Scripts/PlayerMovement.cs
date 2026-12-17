@@ -62,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
         saveState.controls.Player.Enable();
         saveState.instance.allEnemiesDontExist();
         saveState.leaving = false;
+
     }
 
     // Update is called once per frame

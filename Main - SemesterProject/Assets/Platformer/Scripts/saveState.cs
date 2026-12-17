@@ -24,6 +24,7 @@ public class saveState : MonoBehaviour
     public static bool returning = false;
     public static bool leaving = false;
     public static bool isPaused = false;
+    public static Vector2? respawnPoint = null;
     public static PlayerControls controls;
 
 

@@ -23,7 +23,10 @@ public class Entity : MonoBehaviour
 
             if(saveState.returning){
                 transform.position = data.lastPos;
+            }else if(CompareTag("Player")){
+                if(saveState.respawnPoint != null) transform.position = saveState.respawnPoint.Value;
             }
+
         }
 
         if (SceneManager.GetActiveScene().name == "RPGTest")

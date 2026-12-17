@@ -12,6 +12,7 @@ TagManager:
   - SP
   - LargeSP
   - groundCollision
+  - Checkpoint
   layers:
   - Default
   - TransparentFX

@@ -7,6 +7,7 @@ public class StartScreen : MonoBehaviour
 
     public EntityDataSO playerStats;
     public string NextScene = "Platformer";
+    public bool fromStart = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +23,7 @@ public class StartScreen : MonoBehaviour
             if(saveState.controls.TransitionScreens.Start.IsPressed()){
                 saveState.returning = false;
                 saveState.isPaused = false;
+                if(fromStart) saveState.respawnPoint = null;
                 playerStats.HP = playerStats.MaxHP;
                 playerStats.SP = playerStats.MaxSP;
                 saveState.controls.TransitionScreens.Disable(); 
