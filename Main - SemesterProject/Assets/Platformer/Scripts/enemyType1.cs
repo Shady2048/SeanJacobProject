@@ -91,7 +91,7 @@ public class enemyType1 : MonoBehaviour
     }
 
 
-
+ 
     //to control interactions with enemy (attacks)
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -127,6 +127,8 @@ public class enemyType1 : MonoBehaviour
 
             //delay movement change
             stopKnockback = Time.time + knockbackDuration;
+            animator.SetTrigger("GetHurt");
+            if(horizontalMovement != 0) animator.SetTrigger("Go Move"); else animator.SetTrigger("Go Idle");
         }
     }
 

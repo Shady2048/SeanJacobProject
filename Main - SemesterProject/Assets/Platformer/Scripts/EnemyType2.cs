@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyType2 : MonoBehaviour
 {
-
+ 
     public Rigidbody2D rb;
     private BoxCollider2D boxCollider;
     public enemyBasics eb;
@@ -46,6 +46,14 @@ public class EnemyType2 : MonoBehaviour
 
 
 
+    }
+
+    private void OnTriggerEnter2D(Collider2D trigger)
+    {
+        // Check if the colliding object is tagged as an Enemy
+        if (trigger.gameObject.CompareTag("sword")){
+            spriteAnimator.SetTrigger("GetHurt");
+        }
     }
 
 }
