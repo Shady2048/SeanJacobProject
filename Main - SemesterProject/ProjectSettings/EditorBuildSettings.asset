@@ -18,12 +18,15 @@ EditorBuildSettings:
     path: Assets/RPG/Scenes/RPGTest.unity
     guid: 36f396c3d2f75e244ac88b843817ffd0
   - enabled: 1
-    path: Assets/Platformer/Scenes/Win.unity
-    guid: 749d9400ae5f28d41b708acae8597bd3
-  - enabled: 1
     path: Assets/Platformer/Scenes/Retry.unity
     guid: c2a741814b7334946912b06e34592f85
   - enabled: 1
+    path: Assets/Platformer/Scenes/Win.unity
+    guid: 749d9400ae5f28d41b708acae8597bd3
+  - enabled: 1
+    path: Assets/RPG/Scenes/Credits.unity
+    guid: 1af0db9e8842f944eac34c9b5d050dec
+  - enabled: 0
     path: Assets/Platformer/Scenes/TestLevel.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:

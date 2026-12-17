@@ -116,7 +116,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""name"": ""Attack"",
                     ""type"": ""Button"",
                     ""id"": ""6c2ab1b8-8984-453a-af3d-a3c78ae1679a"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false,
@@ -1142,6 +1142,16 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""credits"",
+                    ""type"": ""Button"",
+                    ""id"": ""4ec42ae1-8ce2-4580-babb-86ecd92da47d"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -1197,6 +1207,28 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""XR"",
                     ""action"": ""Start"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""aea9ad38-d85f-4a23-abd3-1b75ca26e4a1"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""credits"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2b7ee967-5cd3-4327-9b4f-daf3fac65465"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""credits"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1407,6 +1439,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // TransitionScreens
         m_TransitionScreens = asset.FindActionMap("TransitionScreens", throwIfNotFound: true);
         m_TransitionScreens_Start = m_TransitionScreens.FindAction("Start", throwIfNotFound: true);
+        m_TransitionScreens_credits = m_TransitionScreens.FindAction("credits", throwIfNotFound: true);
         // RPG_UI
         m_RPG_UI = asset.FindActionMap("RPG_UI", throwIfNotFound: true);
         m_RPG_UI_Up = m_RPG_UI.FindAction("Up", throwIfNotFound: true);
@@ -1887,6 +1920,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_TransitionScreens;
     private List<ITransitionScreensActions> m_TransitionScreensActionsCallbackInterfaces = new List<ITransitionScreensActions>();
     private readonly InputAction m_TransitionScreens_Start;
+    private readonly InputAction m_TransitionScreens_credits;
     /// <summary>
     /// Provides access to input actions defined in input action map "TransitionScreens".
     /// </summary>
@@ -1902,6 +1936,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "TransitionScreens/Start".
         /// </summary>
         public InputAction @Start => m_Wrapper.m_TransitionScreens_Start;
+        /// <summary>
+        /// Provides access to the underlying input action "TransitionScreens/credits".
+        /// </summary>
+        public InputAction @credits => m_Wrapper.m_TransitionScreens_credits;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1931,6 +1969,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Start.started += instance.OnStart;
             @Start.performed += instance.OnStart;
             @Start.canceled += instance.OnStart;
+            @credits.started += instance.OnCredits;
+            @credits.performed += instance.OnCredits;
+            @credits.canceled += instance.OnCredits;
         }
 
         /// <summary>
@@ -1945,6 +1986,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Start.started -= instance.OnStart;
             @Start.performed -= instance.OnStart;
             @Start.canceled -= instance.OnStart;
+            @credits.started -= instance.OnCredits;
+            @credits.performed -= instance.OnCredits;
+            @credits.canceled -= instance.OnCredits;
         }
 
         /// <summary>
@@ -2342,6 +2386,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnStart(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "credits" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCredits(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "RPG_UI" which allows adding and removing callbacks.

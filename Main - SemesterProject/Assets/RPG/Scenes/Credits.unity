@@ -2837,7 +2837,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 82908337}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.30108392
+  m_Size: 0.3010839
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -6681,6 +6681,7 @@ GameObject:
   - component: {fileID: 1776132445}
   - component: {fileID: 1776132444}
   - component: {fileID: 1776132443}
+  - component: {fileID: 1776132446}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -6749,6 +6750,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1776132446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1776132442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba0153fae6a8f84da6223455e32eb81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartScreen
+  playerStats: {fileID: 11400000, guid: 2da3929366ec0c04a8dd403a17297500, type: 2}
+  NextScene: Start
+  fromStart: 1
 --- !u!1 &1836714095
 GameObject:
   m_ObjectHideFlags: 0
