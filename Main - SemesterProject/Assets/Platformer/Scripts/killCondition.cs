@@ -16,6 +16,9 @@ public class killCondition : MonoBehaviour
     private Rigidbody2D rb;
     private TilemapRenderer tr;
     private TilemapCollider2D tileCollider;
+    
+    public AudioClip progressSound;
+    private AudioSource audioSource;
 
 
 
@@ -27,6 +30,8 @@ public class killCondition : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         tr = GetComponent<TilemapRenderer>();
         tileCollider = GetComponent<TilemapCollider2D>();
+        audioSource = saveState.instance.audioSource;
+        progressSound = saveState.instance.progressSound;
     }
 
     // Update is called once per frame
@@ -41,6 +46,10 @@ public class killCondition : MonoBehaviour
                 if(rb != null) rb.simulated = false;
                 isSwitched = true;
                 SetDirectChildrenActive(false);
+                if(!linkedStats.data.hasUpdatedProgress){
+                    audioSource.PlayOneShot(progressSound);
+                    linkedStats.data.hasUpdatedProgress = true;
+                }
             }
 
             if(createOnDeath && !isSwitched && linkedStats.data.HP <= 0){
@@ -51,6 +60,10 @@ public class killCondition : MonoBehaviour
                 if(rb != null) rb.simulated = true;
                 isSwitched = true;
                 SetDirectChildrenActive(true);
+                if(!linkedStats.data.hasUpdatedProgress){
+                    audioSource.PlayOneShot(progressSound);
+                    linkedStats.data.hasUpdatedProgress = true;
+                }
             }
         }
     }

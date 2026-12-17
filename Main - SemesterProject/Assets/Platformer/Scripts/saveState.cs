@@ -28,6 +28,11 @@ public class saveState : MonoBehaviour
     public static PlayerControls controls;
 
 
+    //audio manager
+    public AudioClip progressSound;
+    public AudioSource audioSource;
+
+
     void Awake()
     {
         if (instance != null && instance != this)
@@ -44,7 +49,7 @@ public class saveState : MonoBehaviour
 
     void Start()
     {
-    
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame

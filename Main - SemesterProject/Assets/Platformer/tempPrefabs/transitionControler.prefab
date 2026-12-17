@@ -47,6 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   enemies: []
   collectedItems: []
+  progressSound: {fileID: 8300000, guid: bd83a7c10217f0440ad2e78c4ccedc3f, type: 3}
+  audioSource: {fileID: 0}
 --- !u!82 &7263953258837385301
 AudioSource:
   m_ObjectHideFlags: 0

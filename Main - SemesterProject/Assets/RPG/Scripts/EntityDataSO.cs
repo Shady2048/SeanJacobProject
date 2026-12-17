@@ -13,9 +13,12 @@ public class EntityDataSO : ScriptableObject
     public int SP = 10;
     public int Attack = 1;
     public int Defense = 0;
+    public bool canBattle = true;
+    public AnimatorController RPGAnimationController;
+
+    [Header("Don't Touch!")]
     public Vector3 lastPos;
     public bool headingIsLeft = false;
     public bool isInBattle = false;
-    public bool canBattle = true;
-    public AnimatorController RPGAnimationController;
+    public bool hasUpdatedProgress = false;
 }

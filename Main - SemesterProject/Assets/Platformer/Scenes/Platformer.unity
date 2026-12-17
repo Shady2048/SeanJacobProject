@@ -488,6 +488,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 1115538269}
+  progressSound: {fileID: 0}
 --- !u!66 &118904704
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -970,6 +971,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 417325930}
+  progressSound: {fileID: 0}
 --- !u!66 &150684912
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -2024,6 +2026,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 421387570}
+  progressSound: {fileID: 0}
 --- !u!66 &384476243
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -4462,6 +4465,7 @@ MonoBehaviour:
   destroyOnDeath: 0
   createOnDeath: 1
   linkedStats: {fileID: 437175119}
+  progressSound: {fileID: 0}
 --- !u!66 &618565023
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -75926,6 +75930,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 1677917115}
+  progressSound: {fileID: 0}
 --- !u!66 &859202229
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -78590,6 +78595,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 1481887471}
+  progressSound: {fileID: 0}
 --- !u!66 &969354846
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -80076,6 +80082,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 936873472}
+  progressSound: {fileID: 0}
 --- !u!66 &1034980137
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -81344,6 +81351,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 367383033}
+  progressSound: {fileID: 0}
 --- !u!66 &1073197830
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -83296,6 +83304,7 @@ MonoBehaviour:
   destroyOnDeath: 0
   createOnDeath: 1
   linkedStats: {fileID: 0}
+  progressSound: {fileID: 0}
 --- !u!1 &1280189934
 GameObject:
   m_ObjectHideFlags: 0
@@ -83839,6 +83848,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 718178531}
+  progressSound: {fileID: 0}
 --- !u!66 &1314344184
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -86432,6 +86442,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 1306936644}
+  progressSound: {fileID: 0}
 --- !u!66 &1328155010
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -87767,6 +87778,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 348161824}
+  progressSound: {fileID: 0}
 --- !u!66 &1457065521
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -90137,6 +90149,7 @@ MonoBehaviour:
   destroyOnDeath: 0
   createOnDeath: 1
   linkedStats: {fileID: 2008361184}
+  progressSound: {fileID: 0}
 --- !u!66 &1652948285
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -90656,6 +90669,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 1281936687}
+  progressSound: {fileID: 0}
 --- !u!66 &1736515086
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -91888,6 +91902,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 800584196}
+  progressSound: {fileID: 0}
 --- !u!66 &1781428666
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -127806,6 +127821,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 981399056}
+  progressSound: {fileID: 0}
 --- !u!66 &1937980195
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -129457,6 +129473,7 @@ MonoBehaviour:
   destroyOnDeath: 0
   createOnDeath: 1
   linkedStats: {fileID: 109230564}
+  progressSound: {fileID: 0}
 --- !u!66 &1988046675
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -129881,6 +129898,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 791365669}
+  progressSound: {fileID: 0}
 --- !u!66 &1993999494
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -131183,6 +131201,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 35395044}
+  progressSound: {fileID: 0}
 --- !u!66 &2030010781
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -133033,6 +133052,7 @@ MonoBehaviour:
   destroyOnDeath: 1
   createOnDeath: 0
   linkedStats: {fileID: 988091290}
+  progressSound: {fileID: 0}
 --- !u!66 &2126215304
 CompositeCollider2D:
   m_ObjectHideFlags: 0
