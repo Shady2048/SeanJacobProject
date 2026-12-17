@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 133d7df9d401a4846aabdec81457dba3, type: 3}
-  m_Name: Enemy1Template 2 B1
+  m_Name: B2.2 Enemy1Template
   m_EditorClassIdentifier: Assembly-CSharp::EntityDataSO
-  Name: Enemy1.2
-  IDName: Enemy1.2 B1
-  MaxHP: 30
-  HP: 30
-  MaxSP: 5
-  SP: 5
-  Attack: 4
+  Name: Enemy1.1
+  IDName: Enemy1.1 B2.2
+  MaxHP: 15
+  HP: 15
+  MaxSP: 10
+  SP: 10
+  Attack: 3
   Defense: 0
   lastPos: {x: 0, y: 0, z: 0}
   headingIsLeft: 0
   isInBattle: 0
   canBattle: 1
-  RPGAnimationController: {fileID: 9100000, guid: 31e6039bbe7bd2a4bb5f387367bb698a, type: 2}
+  RPGAnimationController: {fileID: 9100000, guid: 4c24675cbb2ab8b42a84ff208b941360, type: 2}
