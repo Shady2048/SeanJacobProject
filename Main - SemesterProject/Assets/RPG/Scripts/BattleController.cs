@@ -105,6 +105,7 @@ public class BattleController : MonoBehaviour
     public int playerHealRangeMAX = 13;
     public int playerRecoverSPCost = 2;
     public int playerCritChance = 25; // out of 100
+    public int playerSkillCritChance = 25; // out of 100
     public int playerCritMult = 3;
 
 
@@ -435,7 +436,7 @@ public class BattleController : MonoBehaviour
         enemies[selectedEnemyIndex].GetComponent<Animator>().SetTrigger("Hurt");
         audioSource.PlayOneShot(playerAttackSound);
 
-        bool crit = rollForCrit();
+        bool crit = rollForCrit(playerCritChance);
 
         
         (int dmg, bool isDead) dmgResult = enemies[selectedEnemyIndex].GetComponent<Entity>().Damage(player.GetComponent<Entity>().data.Attack + Random.Range(playerAtkDMGRangeMIN, playerAtkDMGRangeMAX * (crit ? playerCritMult : 1)));
@@ -452,7 +453,7 @@ public class BattleController : MonoBehaviour
     {
         skilledActionAnimationAndSounds();
 
-        bool crit = rollForCrit();
+        bool crit = rollForCrit(playerSkillCritChance);
 
         int attackDamage = (player.GetComponent<Entity>().data.Attack + Random.Range(playerSkilledAtkDMGRangeMIN, playerSkilledAtkDMGRangeMAX)) * playerSkilledAttackMult * (crit ? playerCritMult : 1);
 
@@ -597,8 +598,8 @@ public class BattleController : MonoBehaviour
         AnimatorObj.GetComponent<SpriteRenderer>().color = originalColor;
     }
 
-    bool rollForCrit()
+    bool rollForCrit(int chance)
     {
-        return Random.Range(1, 100) <= playerCritChance;
+        return Random.Range(1, 100) <= chance;
     }
 }

@@ -896,7 +896,8 @@ MonoBehaviour:
   playerHealRangeMIN: 7
   playerHealRangeMAX: 13
   playerRecoverSPCost: 2
-  playerCritChance: 25
+  playerCritChance: 15
+  playerSkillCritChance: 10
   playerCritMult: 3
   enemyData: []
 --- !u!4 &296101292
