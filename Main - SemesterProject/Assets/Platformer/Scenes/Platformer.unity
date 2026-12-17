@@ -83526,8 +83526,8 @@ MonoBehaviour:
   swordCollider: {fileID: 1292278792}
   groundCollider: {fileID: 633467558}
   moveSpeed: 10
-  jumpSpeed: 10
-  maxVertical: 10
+  jumpSpeed: 10.5
+  maxVertical: 10.5
   fallGravity: 2
   groundlayer:
     serializedVersion: 2

@@ -195,7 +195,7 @@ public class PlayerMovement : MonoBehaviour
         if (trigger.gameObject.CompareTag("LargeSP"))
         {
             if(stats.data.SP < (stats.data.MaxSP - 5)) stats.data.SP += 5;
-            if(stats.data.SP > (stats.data.MaxSP - 5)) stats.data.SP = stats.data.MaxSP;
+            else if(stats.data.SP > (stats.data.MaxSP - 5)) stats.data.SP = stats.data.MaxSP;
             trigger.GetComponent<SpriteRenderer>().enabled = false;
             trigger.GetComponent<BoxCollider2D>().enabled = false;
             saveState.instance.destroyItem(trigger.transform.position);
