@@ -145,7 +145,7 @@ public class PlayerMovement : MonoBehaviour
             Vector2 knockbackDirection = (transform.position - collision.transform.position).normalized;
 
             // Apply instantaneous force
-            enemyType1 check = collision.gameObject.GetComponent<enemyType1>();
+            enemyBasics check = collision.gameObject.GetComponent<enemyBasics>();
             if(check != null)
             rb.AddForce(knockbackDirection * check.knockbackForceToPlayer, ForceMode2D.Impulse);
 
