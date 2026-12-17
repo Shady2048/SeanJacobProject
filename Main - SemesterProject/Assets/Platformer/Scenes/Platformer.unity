@@ -94057,16 +94057,6 @@ Tilemap:
   m_GameObject: {fileID: 1988046672}
   m_Enabled: 1
   m_Tiles:
-  - first: {x: -20, y: 7, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 0
-      m_TileSpriteIndex: 5
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: -41, y: 10, z: 0}
     second:
       serializedVersion: 2
@@ -94120,7 +94110,7 @@ Tilemap:
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - serializedVersion: 2
-    m_RefCount: 1
+    m_RefCount: 0
     m_Data: {fileID: 11400000, guid: 83188247ad7114f479a5be49d509cb1e, type: 2}
   - serializedVersion: 2
     m_RefCount: 11
@@ -94184,7 +94174,7 @@ Tilemap:
     m_RefCount: 0
     m_Data: {fileID: -1165346771, guid: 8a30c68194dde6f4689267582eeb4317, type: 3}
   - serializedVersion: 2
-    m_RefCount: 1
+    m_RefCount: 0
     m_Data: {fileID: 954055081, guid: 8a30c68194dde6f4689267582eeb4317, type: 3}
   - serializedVersion: 2
     m_RefCount: 0
@@ -94215,7 +94205,7 @@ Tilemap:
     m_Data: {fileID: -1302245920, guid: 8a30c68194dde6f4689267582eeb4317, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 6
+    m_RefCount: 5
     m_Data:
       e00: 1
       e01: 0
@@ -94235,7 +94225,7 @@ Tilemap:
       e33: 1
   m_TileColorArray:
   - serializedVersion: 2
-    m_RefCount: 6
+    m_RefCount: 5
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - serializedVersion: 2
     m_RefCount: 0
