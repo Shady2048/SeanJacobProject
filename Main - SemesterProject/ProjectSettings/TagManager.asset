@@ -56,6 +56,9 @@ TagManager:
   - name: sprites
     uniqueID: 3128919611
     locked: 0
+  - name: UI
+    uniqueID: 256926265
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

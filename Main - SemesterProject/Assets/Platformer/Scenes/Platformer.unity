@@ -1638,7 +1638,7 @@ Canvas:
   m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: -1166047685
+  m_SortingLayerID: 256926265
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!224 &175569216
@@ -5609,7 +5609,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 000000004573abca3b867fba
+  m_ApplyToSortingLayers: 000000004573abca3b867fba3962500f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
