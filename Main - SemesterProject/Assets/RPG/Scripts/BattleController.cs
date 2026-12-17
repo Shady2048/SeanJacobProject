@@ -89,6 +89,8 @@ public class BattleController : MonoBehaviour
 
     public List<EntityDataSO> enemyData;
 
+    bool readyToSelect = false;
+
     void Awake(){
         enemyData = saveState.instance.getBattleEnemies();
 
@@ -144,7 +146,8 @@ public class BattleController : MonoBehaviour
             case BattleState.PLAYERTURN_START:
            
                 playerActionTaken = false; // Reset the player action taken flag for the next turn.
-                battleUpdateText.text = "What will Player do?";
+                battleUpdateText.text = "What will " + player.GetComponent<Entity>().data.Name + " do?";
+                readyToSelect = false;
                 break;
 
             case BattleState.PLAYERTURN_SELECT:
@@ -162,10 +165,9 @@ public class BattleController : MonoBehaviour
                 selectionIndicator.transform.position = enemies[selectedEnemyIndex].transform.position + new Vector3(-2, 0, 0);
                 selectionText.text = enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name;
                 
-
-                if (saveState.controls.RPG_UI.enabled)
+                if (saveState.controls.RPG_UI.enabled && readyToSelect)
                 {
-                    if(saveState.controls.RPG_UI.Down.WasPressedThisFrame())
+                    if(saveState.controls.RPG_UI.Down.WasPerformedThisFrame())
                     {
                         selectedEnemyIndex--;
                         if (selectedEnemyIndex < 0) selectedEnemyIndex = enemies.Count - 1;
@@ -178,7 +180,7 @@ public class BattleController : MonoBehaviour
                             Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
                         }
                     }
-                    if (saveState.controls.RPG_UI.Up.WasPressedThisFrame())
+                    if (saveState.controls.RPG_UI.Up.WasPerformedThisFrame())
                     {
                         selectedEnemyIndex++;
                         if (selectedEnemyIndex >= enemies.Count) selectedEnemyIndex = 0;
@@ -191,20 +193,25 @@ public class BattleController : MonoBehaviour
                             Debug.Log("selectedEnemyIndex: " + selectedEnemyIndex);
                         }
                     }
-                    if (saveState.controls.RPG_UI.Select.WasPressedThisFrame())
+                    if (saveState.controls.RPG_UI.Select.WasPressedThisFrame() && saveState.controls.RPG_UI.Select.IsPressed())
                     {
                         state = BattleState.PLAYERTURN_ACTION;
                         playerActionTaken = false; // Reset the player action taken flag for the next turn.
 
                         Debug.Log("Selected Enemy: " + enemies[selectedEnemyIndex].GetComponent<Entity>().data.Name);
                     }
-                    if(saveState.controls.RPG_UI.Return.WasPressedThisFrame())
+                    if(saveState.controls.RPG_UI.Return.WasPerformedThisFrame())
                     {
                         state = BattleState.PLAYERTURN_START;
                     }
 
                 }
-                
+
+                if (saveState.controls.RPG_UI.Select.WasReleasedThisFrame() || saveState.controls.RPG_UI.Down.WasPerformedThisFrame() || saveState.controls.RPG_UI.Up.WasPerformedThisFrame())
+                {
+                    readyToSelect = true;
+                }
+
                 break;
             case BattleState.PLAYERTURN_ACTION:
                 if(!playerActionTaken)
@@ -218,7 +225,7 @@ public class BattleController : MonoBehaviour
 
                 playerAnimator.SetTrigger("Run");
                 player.transform.localScale = new Vector3(-4, 4, 4); // Flip the player to face left when running away.
-                player.transform.position += new Vector3(-0.01f, 0, 0); // Move the player to the left when running away.
+                player.transform.Translate(new Vector3(-10f * Time.deltaTime,0,0));
 
                 break;
             case BattleState.ENEMYTURN_START:
