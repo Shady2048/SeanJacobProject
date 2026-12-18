@@ -1,4 +1,3 @@
-using UnityEditor.Animations;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EntityDataSO", menuName = "Scriptable Objects/EntityDataSO")]
@@ -14,7 +13,7 @@ public class EntityDataSO : ScriptableObject
     public int Attack = 1;
     public int Defense = 0;
     public bool canBattle = true;
-    public AnimatorController RPGAnimationController;
+    public RuntimeAnimatorController RPGAnimationController;
 
     [Header("Don't Touch!")]
     public Vector3 lastPos;
